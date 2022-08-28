@@ -30,7 +30,7 @@ public class SpringSecurityConfig extends WebSecurityConfigurerAdapter {
 		http.csrf().disable().authorizeRequests()
 				.antMatchers("/admin/**").hasRole("ADMIN")
 				.antMatchers("/user/**").hasRole("USER")
-				.antMatchers("/asset/**", "/css/**", "/js/**", "/").permitAll()
+				.antMatchers("/asset/**", "/css/**", "/js/**", "/","/service/**","/request_process/**").permitAll()
 				.anyRequest().authenticated().and().formLogin()
 				.loginPage("/login").usernameParameter("username").passwordParameter("password")
 				.permitAll().and().logout().permitAll();

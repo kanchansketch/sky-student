@@ -1,0 +1,41 @@
+package com.skystudent.entity;
+
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+
+@Entity
+public class Services {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+	private String service_name;
+	private String service_description;
+	public Long getId() {
+		return id;
+	}
+	public void setId(Long id) {
+		this.id = id;
+	}
+	public String getService_name() {
+		return service_name;
+	}
+	public void setService_name(String service_name) {
+		this.service_name = service_name;
+	}
+	public String getService_description() {
+		return service_description;
+	}
+	public void setService_description(String service_description) {
+		this.service_description = service_description;
+	}
+	@Override
+	public String toString() {
+		return "Services [id=" + id + ", service_name=" + service_name + ", service_description=" + service_description
+				+ "]";
+	}
+	
+	
+
+}

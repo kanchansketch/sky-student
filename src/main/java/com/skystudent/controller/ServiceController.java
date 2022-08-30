@@ -1,9 +1,19 @@
 package com.skystudent.controller;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
+import org.apache.tomcat.util.codec.binary.Base64;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,6 +34,8 @@ import com.skystudent.service.ServiceServices;
 @RequestMapping("service")
 public class ServiceController {
 
+	
+	
 	@Autowired
 	private ServiceServices services;
 
@@ -51,18 +63,14 @@ public class ServiceController {
 	}
 
 	@RequestMapping("/saveRequest")
-	public void saveRequest(@RequestBody TaskRequested request) {
+	public TaskRequested saveRequest(@RequestBody TaskRequested request) {
 		System.out.println(request);
+		return this.services.saveRequest(request);
 	}
 
-	/*
-	 * @RequestMapping("/saveRequestFiles/{taskrequestid}") public void
-	 * saveRequestFiles(@RequestBody TaskFileObject[] files, @PathVariable Long
-	 * taskrequestid) { System.out.println(Arrays.toString(files)); }
-	 */
-	@RequestMapping("/saveRequestFiles/{taskrequestid}")
-	public void saveRequestFiles(@RequestParam("files") MultipartFile[] files,@RequestParam("user") User test, @PathVariable Long taskrequestid) {
-		System.out.println(files.length);
-		System.out.println(test);
+	@RequestMapping("/saveRequestFiles/{taskrequestedid}")
+	public void saveRequestFiles(@RequestBody TaskFileObject[] files,@PathVariable("taskrequestedid") Long taskId) throws IOException {
+		this.services.saveFiles(files,taskId);
 	}
+
 }

@@ -1,0 +1,92 @@
+package com.skystudent.service;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
+
+import org.apache.tomcat.util.codec.binary.Base64;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.skystudent.dto.TaskFileObject;
+import com.skystudent.entity.Service_required_field;
+import com.skystudent.entity.Services;
+import com.skystudent.entity.TaskRequested;
+import com.skystudent.entity.Task_request_files;
+import com.skystudent.repository.ServicesRepo;
+import com.skystudent.repository.Services_required_fieldRepo;
+import com.skystudent.repository.TaskRequestRepo;
+import com.skystudent.repository.Task_requested_repo;
+
+@Service
+public class ServiceServices {
+
+	@Autowired
+	private ServicesRepo servicesRepo;
+	
+	@Autowired
+	private Task_requested_repo requested_repo;
+	
+	@Autowired
+	private TaskRequestRepo taskRequestRepo;
+
+	private final Path root = Paths.get("uploads/files");
+
+	@Autowired
+	private Services_required_fieldRepo fieldRepo;
+
+	public Services save(Services services) {
+		return servicesRepo.save(services);
+	}
+
+	public List getAll() {
+		return this.servicesRepo.findAll();
+	}
+
+	public List getServiceField(Long id) {
+		return this.fieldRepo.findByService_id(id);
+	}
+
+	public void saveFiles(TaskFileObject[] files,Long taskId) {
+		
+		ArrayList<Task_request_files> taskRequests=new ArrayList<>();
+		
+		for (TaskFileObject taskFileObject : files) {
+			System.out.println(Arrays.toString(files));
+			try {
+				String filename = UUID.randomUUID() + "." + taskFileObject.getFileType();
+				File myObj = new File(filename);
+				if (myObj.createNewFile()) {
+					System.out.println("File created: " + myObj.getName());
+					byte[] data = Base64.decodeBase64(taskFileObject.getBase64Data());
+					Files.write(this.root.resolve(filename), data);
+					
+					Task_request_files task=new Task_request_files();
+					task.setFilepath("/files/"+filename);
+					task.setFilename(taskFileObject.getFilename());
+					task.setTask_request_id(taskId);
+					taskRequests.add(task);
+					
+				} else {
+					System.out.println("File already exists.");
+				}
+			} catch (IOException e) {
+				System.out.println("An error occurred.");
+				e.printStackTrace();
+			}
+		}
+		
+		this.requested_repo.saveAll(taskRequests);
+
+	}
+	
+	public TaskRequested saveRequest(TaskRequested requested) {
+		return this.taskRequestRepo.save(requested);
+	}
+}

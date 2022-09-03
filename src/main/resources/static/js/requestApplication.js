@@ -22,7 +22,7 @@ $(document).ready(function() {
 
 
 	$('#service_name').change(function() {
-		console.log($(this).val());
+		//console.log($(this).val());
 		test = [];
 		var settings = {
 			"url": "/service/get/" + $(this).val(),
@@ -39,6 +39,7 @@ $(document).ready(function() {
 				template += `
           <label>${response[i].fieldName}:</label>
           <input type="${response[i].filedType}" id="number${i}" name="number${i}" onchange="input(this,${i})" data-label="${response[i].fieldName}">
+          <label></label>
 		`;
 			}
 			$('#required_document_field').html(template);
@@ -46,7 +47,7 @@ $(document).ready(function() {
 
 	});
 
-	$('#finalSubmit').click(function() {
+	$('#finalSubmit').click(function(event) {
 		/*var input = $('#applicant_details input');
 		input.each(function(i, v) {
 			console.log(i + "/" + $(v).val());
@@ -55,6 +56,8 @@ $(document).ready(function() {
 		inputq.each(function(i, v) {
 			console.log(i + "/" + $(v).val());
 		});*/
+		$('body').toggleClass('loading')
+		event.preventDefault();
 		saveFiles();
 	});
 
@@ -102,7 +105,7 @@ if(!name){
 	};
 
 	$.ajax(settings).done(function(response) {
-		console.log(response);
+		//console.log(response);
 
 		//console.log(JSON.stringify(test));
 
@@ -118,7 +121,10 @@ if(!name){
 		};
 
 		$.ajax(settings).done(function(response) {
-			console.log(response);
+			//console.log(response);
+			$('input').val('');
+			$('#required_document_field').children().remove();
+			$('body').toggleClass('loading')
 		});
 	});
 
@@ -147,3 +153,5 @@ function input(input, i) {
 	}
 	fr.readAsDataURL(files);
 }
+
+

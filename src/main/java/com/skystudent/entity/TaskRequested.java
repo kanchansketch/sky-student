@@ -18,6 +18,15 @@ public class TaskRequested {
 	private String email;
 	private String phone;
 	private String name;
+	private boolean status=false;
+	
+	
+	public boolean isStatus() {
+		return status;
+	}
+	public void setStatus(boolean status) {
+		this.status = status;
+	}
 	public Long getId() {
 		return id;
 	}
@@ -51,7 +60,7 @@ public class TaskRequested {
 	@Override
 	public String toString() {
 		return "TaskRequested [id=" + id + ", service_id=" + service_id + ", email=" + email + ", phone=" + phone
-				+ ", name=" + name + "]";
+				+ ", name=" + name + ", status=" + status + "]";
 	}
 	
 	

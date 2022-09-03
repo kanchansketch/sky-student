@@ -1,47 +1,82 @@
 <html>
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Request Form</title>
-        <link rel="stylesheet" href="/css/style.css">
-    </head>
-    <body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Form</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="modal"><!-- Place at bottom of page --></div>
+	<form>
 
-      <form method="post">
-        
-        <h1>Request Form</h1>
-        
-        <fieldset id="applicant_details">
-          
-          <legend><span class="number">1</span> Your basic info</legend>
-          
-          <label for="name">Name:</label>
-          <input type="text" id="name" name="user_name">
-          
-          <label for="mail">Email:</label>
-          <input type="email" id="mail" name="user_email">
-          
-          <label for="password">Phone:</label>
-          <input type="number" id="number" name="number">
-          
-          
-          <label for="job">Select service:</label>
-          <select id="service_name" name="service_name">
-    <!--       <option value="" style="display: none;">Select Service</option>
+		<h1>Request Form</h1>
+
+		<fieldset id="applicant_details">
+
+			<legend>
+				<span class="number">1</span> Your basic info
+			</legend>
+
+			<label for="name">Name:</label> <input type="text" id="name"
+				name="user_name" required="required"> <label for="mail">Email:</label> <input
+				type="email" id="mail" name="user_email" required="required"> <label
+				for="password">Phone:</label> <input type="number" id="number"
+				name="number" pattern="((\+*)((0[ -]*)*|((91 )*))((\d{12})+|(\d{10})+))|\d{5}([- ]*)\d{6}" required="required"> <label for="job">Select service:</label> <select
+				id="service_name" name="service_name">
+				<!--       <option value="" style="display: none;">Select Service</option>
               <option value="aadhar_phone_update">Update Phone Number</option>
               <option value="aadhar_address_update">Update Address</option>
               <option value="cast_certificate">Cast Certificate</option>
               <option value="resident_certificate">Residential certificate</option>
             -->
-          </select>
-        </fieldset>
-        <fieldset id="required_document_field">
-        </fieldset>
-          
-        <button type="button" id="finalSubmit" style="cursor:pointer;">final Submit</button>
-        
-      </form>
-      <script src="/js/jquery-3.6.0.min.js"></script>
-      <script src="/js/requestApplication.js"></script>
-    </body>
+			</select>
+		</fieldset>
+		 <fieldset id="required_document_field">
+			<div class="d-flex justify-content-center">
+				
+			</div>
+		</fieldset> 
+
+		<button type="submit" id="finalSubmit" style="cursor: pointer;">final
+			Submit</button>
+
+	</form>
+
+
+	<!-- <button id="rzp-button1">Pay</button>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "YOUR_KEY_ID", // Enter the Key ID generated from the Dashboard
+    "amount": "50", // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+    "currency": "INR",
+    "name": "Acme Corp",
+    "description": "Test Transaction",
+    "image": "https://example.com/your_logo",
+    "order_id": "order_9A33XWu170gUtm", //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
+    "callback_url": "https://eneqd3r9zrjok.x.pipedream.net/",
+    "prefill": {
+        "name": "Gaurav Kumar",
+        "email": "gaurav.kumar@example.com",
+        "contact": "9999999999"
+    },
+    "notes": {
+        "address": "Razorpay Corporate Office"
+    },
+    "theme": {
+        "color": "#3399cc"
+    }
+};
+var rzp1 = new Razorpay(options);
+document.getElementById('rzp-button1').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+</script>
+      
+       -->
+
+	<script src="/js/jquery-3.6.0.min.js"></script>
+	<script src="/js/requestApplication.js"></script>
+</body>
 </html>

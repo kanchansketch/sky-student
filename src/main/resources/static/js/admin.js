@@ -6,7 +6,7 @@ function updateStatus(id, status) {
 	//alert("status " + status)
 
 	var settings1 = {
-		"url": "http://localhost:8052/admin/saveStatus/" + id + "/" + status,
+		"url": "/admin/saveStatus/" + id + "/" + status,
 		"method": "GET",
 		"timeout": 0,
 	};
@@ -25,17 +25,26 @@ function updateStatus(id, status) {
 function tablee() {
 
 	var MyList = [];
+	console.log(sstart+"..."+eenddate);
+	var dateRange={
+		start:sstart,
+		end:eenddate
+	}
 	var settings = {
-		"url": "http://localhost:8052/admin/getAll",
-		"method": "GET",
+		"url": "/admin/getAllByDateRange",
+		"method": "POST",
 		"timeout": 0,
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"data": JSON.stringify(dateRange)
 	};
 
 	$.ajax(settings).done(function(response) {
 		console.log(response);
 		response.forEach((data) => {
 			console.log(data.name);
-			MyList.push([data.name, data.email, data.phone, data.service_name, data.status ? `<a style="color:green" onclick="updateStatus(${data.id},0)">Completed</a>` : `<a style="color:red" onclick="updateStatus(${data.id},1)">Incomplete</a>`, `<a data-toggle="modal" class="modaltoggle" data-target="#exampleModalCenter" data-id="${data.id}">View</a>`]);
+			MyList.push([data.name, data.email, data.phone, data.service_name, data.status ? `<a style="color:green" onclick="updateStatus(${data.id},0)">Completed</a>` : `<a style="color:red" onclick="updateStatus(${data.id},1)">Incomplete</a>`, `<a data-toggle="modal" class="modaltoggle" data-target="#exampleModalCenter" data-id="${data.id}">View</a>`,data.time]);
 		})
 
 		if (table) {
@@ -43,6 +52,9 @@ function tablee() {
 		}
 		table = $('#requestList').DataTable({
 			data: MyList,
+			order: [
+				[6, 'desc']
+				],
 			columns: [
 				{ title: 'Name' },
 				{ title: 'email' },
@@ -50,6 +62,7 @@ function tablee() {
 				{ title: 'Service' },
 				{ title: 'Status' },
 				{ title: 'Operation' },
+				{ title: 'Time' }
 			],
 		});
 		$('.modaltoggle').click(function() {
@@ -65,7 +78,7 @@ function tablee() {
 
 			//getFilePathByTaskId
 			var settings1 = {
-				"url": "http://localhost:8052/admin/getFilePathByTaskId/" + id,
+				"url": "/admin/getFilePathByTaskId/" + id,
 				"method": "GET",
 				"timeout": 0,
 			};

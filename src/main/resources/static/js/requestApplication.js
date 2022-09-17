@@ -56,7 +56,7 @@ $(document).ready(function() {
 		inputq.each(function(i, v) {
 			console.log(i + "/" + $(v).val());
 		});*/
-		$('body').toggleClass('loading')
+		//$('body').toggleClass('loading')
 		event.preventDefault();
 		saveFiles();
 	});
@@ -70,24 +70,107 @@ function saveFiles() {
 	var phone = $('#number').val();
 	var serviceId = $('#service_name').val();
 
-if(!name){
-	alert("Name is neccessary.");
-	return;
-}else if(!email){
-	alert("Email is neccesary.");
-	return;
-}else if(!phone){
-	alert("Phone is neccesary.");
-	return;
-}else if(!serviceId){
-	alert("Please Select service.");
-	return;
-}else if(!test.length){
-	alert("Please upload all document.");
-	return;
+	if (!name) {
+		if (!$('.warning-msg').is(':visible')) {
+			$('.warning-msg').text("Name is neccessary.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		}
+		return;
+	} else if (!email) {
+		if (!$('.warning-msg').is(':visible')) {
+			$('.warning-msg').text("Email is neccesary.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		}
+		return;
+	} else if (!phone) {
+		if (!$('.warning-msg').is(':visible')) {
+			$('.warning-msg').text("Phone is neccesary.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		}
+		return;
+	} else if (!serviceId) {
+		if (!$('.warning-msg').is(':visible')) {
+			$('.warning-msg').text("Please Select service.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		}
+		return;
+	} else if (!test.length) {
+		if (!$('.warning-msg').is(':visible')) {
+			$('.warning-msg').text("Please upload all document.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		}
+		return;
+	}
+
+
+
+	var settingspay = {
+		"url": "/request_process/generateOrderId",
+		"method": "GET",
+		"timeout": 0,
+	};
+
+	$.ajax(settingspay).done(function(response) {
+		if (response) {
+			var responseObj = JSON.parse(response);
+			console.log(responseObj);
+			var options = {
+				"key": "rzp_live_RZgMje1ufN1wJU", // Enter the Key ID generated from the Dashboard
+				"amount": "500", // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+				"currency": "INR",
+				"name": "Kanchan Kumar Sharma",
+				"description": "Transaction for application processing.",
+				"order_id": responseObj.id, //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
+				"prefill": {
+					"name": name,
+					"email": email,
+					"contact": phone
+				},
+				"notes": {
+					"address": "Razorpay Corporate Office"
+				},
+				"theme": {
+					"color": "#3399cc"
+				},
+				"handler": function(response) {
+					console.log(response.razorpay_payment_id);
+					console.log(response.razorpay_order_id);
+					console.log(response.razorpay_signature)
+					$('body').toggleClass('loading')
+					testing(email, phone, serviceId, name);
+				},
+
+
+			};
+			var rzp1 = new Razorpay(options);
+			/*document.getElementById('rzp-button1').onclick = function(e) {
+				
+				e.preventDefault();*/
+			rzp1.open();
+			rzp1.on('payment.failed', function(response) {
+				console.log(response.error.code);
+				console.log(response.error.description);
+				console.log(response.error.source);
+				console.log(response.error.step);
+				console.log(response.error.reason);
+				console.log(response.error.metadata.order_id);
+				console.log(response.error.metadata.payment_id);
+
+			});
+			//	}
+
+		} else {
+			console.log("retry");
+		}
+	});
 }
 
-
+function testing(email, phone, serviceId, name) {
 	var requestTask = {
 		email: email,
 		phone: phone,
@@ -95,7 +178,7 @@ if(!name){
 		name: name
 	}
 	var settings = {
-		"url": "http://localhost:8052/service/saveRequest",
+		"url": "/service/saveRequest",
 		"method": "POST",
 		"timeout": 0,
 		"headers": {
@@ -111,7 +194,7 @@ if(!name){
 
 
 		var settings = {
-			"url": "http://localhost:8052/service/saveRequestFiles/"+response.id,
+			"url": "/service/saveRequestFiles/" + response.id,
 			"method": "POST",
 			"timeout": 0,
 			"headers": {
@@ -124,13 +207,11 @@ if(!name){
 			//console.log(response);
 			$('input').val('');
 			$('#required_document_field').children().remove();
+			test = [];
 			$('body').toggleClass('loading')
 		});
 	});
-
 }
-
-
 function input(input, i) {
 	var files = input.files[0];
 	var fr = new FileReader();

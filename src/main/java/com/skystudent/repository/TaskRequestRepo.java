@@ -19,8 +19,12 @@ public interface TaskRequestRepo extends JpaRepository<TaskRequested,Long>{
 	@Query(value = "select  t.id,t.name,t.phone,t.email,t.status,s.service_name from task_requested t left join services s on s.id=t.service_id,task_user tu where t.id=tu.request_id and tu.user_id=:id",nativeQuery = true)
 	List<Map<String,String>> getAllTaskForThisUser(Long id);
 
-	@Query(value = "SELECT t.id,t.name,t.phone,t.email,t.status,s.service_name FROM task_requested t left join services s on s.id=t.service_id",nativeQuery = true)
+	@Query(value = "SELECT t.id,t.name,t.phone,t.email,t.status,t.time,s.service_name FROM task_requested t left join services s on s.id=t.service_id",nativeQuery = true)
 	List<Map<String,String>> findAllWithServices();
+
+	@Query(value = "SELECT t.id,t.name,t.phone,t.email,t.status,t.time,s.service_name FROM task_requested t left join services s on s.id=t.service_id where time between :start and :end",nativeQuery = true)
+	List<Map<String,String>> findAllWithServicesDateRange(String start, String end);
+
 
 
 	

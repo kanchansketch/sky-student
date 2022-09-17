@@ -1,5 +1,7 @@
 package com.skystudent.entity;
 
+import java.util.Date;
+
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -19,6 +21,7 @@ public class TaskRequested {
 	private String phone;
 	private String name;
 	private boolean status=false;
+	private  Date time=new Date();
 	
 	
 	public boolean isStatus() {
@@ -57,10 +60,16 @@ public class TaskRequested {
 	public void setName(String name) {
 		this.name = name;
 	}
+	public Date getTime() {
+		return time;
+	}
+	public void setTime(Date time) {
+		this.time = time;
+	}
 	@Override
 	public String toString() {
 		return "TaskRequested [id=" + id + ", service_id=" + service_id + ", email=" + email + ", phone=" + phone
-				+ ", name=" + name + ", status=" + status + "]";
+				+ ", name=" + name + ", status=" + status + ", time=" + time + "]";
 	}
 	
 	

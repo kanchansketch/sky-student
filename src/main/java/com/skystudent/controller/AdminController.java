@@ -7,10 +7,12 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.skystudent.dto.DateRange;
 import com.skystudent.dto.ServiceWithField;
 import com.skystudent.dto.TaskWithService;
 import com.skystudent.entity.Service_required_field;
@@ -40,6 +42,9 @@ public class AdminController {
 
 	@Autowired
 	private TaskRepo repo2;
+	
+	@Autowired
+	private TaskRepo taskRepo;
 
 	@RequestMapping
 	public String adminPage() {
@@ -50,6 +55,12 @@ public class AdminController {
 	@ResponseBody
 	public List getRequests() {
 		List s=this.repo.findAllWithServices();
+		return s;
+	}
+	@RequestMapping("/getAllByDateRange")
+	@ResponseBody
+	public List getRequestsByDateRange(@RequestBody DateRange dateRange) {
+		List s=this.repo.findAllWithServicesDateRange(dateRange.getStart(),dateRange.getEnd());
 		return s;
 	}
 
@@ -129,7 +140,7 @@ public class AdminController {
 
 	@RequestMapping("/saveServiceWithfield")
 	@ResponseBody
-	public Services saveService(@RequestBody ServiceWithField services) {
+	public ServiceWithField saveService(@RequestBody ServiceWithField services) {
 		Services service=this.services.save(services.getService());
 		ArrayList<Service_required_field> list=new ArrayList<>();
 		for (Service_required_field element : services.getFields()) {
@@ -138,7 +149,21 @@ public class AdminController {
 		}
 		this.required_field.saveAll(list);
 		
-		return service;
+		return services;
+	}
+	
+	@PostMapping("/desableUser/{id}")
+	@ResponseBody
+	public Users desableUser(@PathVariable("id") Long id) {
+		Optional<Users> user=this.userRepository.findById(id);
+		if(user.isPresent()) {
+			Users u=user.get();
+			u.setEnabled("false");
+			this.userRepository.save(u);
+			this.taskRepo.findByUserid(u.getId());
+			return u;
+		}
+		return null;
 	}
 	
 }

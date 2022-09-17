@@ -6,7 +6,7 @@ function updateStatus(id, status) {
 	//alert("status " + status)
 
 	var settings1 = {
-		"url": "http://localhost:8052/user/saveStatus/" + id + "/" + status,
+		"url": "/user/saveStatus/" + id + "/" + status,
 		"method": "GET",
 		"timeout": 0,
 	};
@@ -26,7 +26,7 @@ function tablee() {
 
 	var MyList = [];
 	var settings = {
-		"url": "http://localhost:8052/user/getTaskListByUserId",
+		"url": "/user/getTaskListByUserId",
 		"method": "GET",
 		"timeout": 0,
 	};
@@ -65,7 +65,7 @@ function tablee() {
 
 			//getFilePathByTaskId
 			var settings1 = {
-				"url": "http://localhost:8052/user/getFilePathByTaskId/" + id,
+				"url": "/user/getFilePathByTaskId/" + id,
 				"method": "GET",
 				"timeout": 0,
 			};

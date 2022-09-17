@@ -33,7 +33,10 @@ $(document).ready(function() {
 
 function save() {
 
-
+if($('#service').val().trim()==''){
+	alert("Service name should not empty!");
+	return;
+}
 
 
 	var fields = [];
@@ -61,7 +64,7 @@ function save() {
 	console.log(JSON.stringify(service))
 
 	var settings = {
-		"url": "http://localhost:8052/admin/saveServiceWithfield",
+		"url": "/admin/saveServiceWithfield",
 		"method": "POST",
 		"timeout": 0,
 		"headers": {

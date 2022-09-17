@@ -23,7 +23,7 @@ function save() {
 		user_id: user_id
 	}
 	var settings = {
-		"url": "http://localhost:8052/admin/assignTaskToUser",
+		"url": "/admin/assignTaskToUser",
 		"method": "POST",
 		"timeout": 0,
 		"headers": {
@@ -42,7 +42,7 @@ function save() {
 function userTable() {
 	var MyList = [];
 	var settings = {
-		"url": "http://localhost:8052/admin/getAllUsers",
+		"url": "/admin/getAllUsers",
 		"method": "GET",
 		"timeout": 0,
 	};
@@ -58,7 +58,7 @@ function userTable() {
 
 
 	var settings1 = {
-		"url": "http://localhost:8052/admin/getAllPending",
+		"url": "/admin/getAllPending",
 		"method": "GET",
 		"timeout": 0,
 	};
@@ -81,7 +81,7 @@ function tasktable(e) {
 
 	var MyList = [];
 	var settings = {
-		"url": "http://localhost:8052/admin/getTaskListByUserId/" + userId,
+		"url": "/admin/getTaskListByUserId/" + userId,
 		"method": "GET",
 		"timeout": 0,
 	};
@@ -121,7 +121,7 @@ function tasktable(e) {
 
 			//getFilePathByTaskId
 			var settings1 = {
-				"url": "http://localhost:8052/admin/getFilePathByTaskId/" + id,
+				"url": "/admin/getFilePathByTaskId/" + id,
 				"method": "GET",
 				"timeout": 0,
 			};

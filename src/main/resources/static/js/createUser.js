@@ -14,7 +14,7 @@ function save() {
 		password: password
 	}
 	var settings = {
-		"url": "http://localhost:8052/admin/saveUser",
+		"url": "/admin/saveUser",
 		"method": "POST",
 		"timeout": 0,
 		"headers": {
@@ -32,14 +32,14 @@ function save() {
 function userTable() {
 	var MyList = [];
 	var settings = {
-		"url": "http://localhost:8052/admin/getAllUsers",
+		"url": "/admin/getAllUsers",
 		"method": "GET",
 		"timeout": 0,
 	};
 
 	$.ajax(settings).done(function(response) {
 		response.forEach((data) => {
-			MyList.push([data.name, data.username, data.password]);
+			MyList.push([data.name, data.username, data.password,`<a style="color:red;cursor:pointer;" onclick="deleteUser(${data.id})">delete</a>`]);
 		})
 
 		if (table) {
@@ -51,6 +51,7 @@ function userTable() {
 				{ title: 'Name' },
 				{ title: 'UserName' },
 				{ title: 'Password' },
+				{ title: 'Operation' },
 			],
 		});
 
@@ -59,3 +60,17 @@ function userTable() {
 
 
 }
+function deleteUser(id){
+	if(confirm("Do you want to delete?")){
+		var settings = {
+		"url": "/admin/desableUser/"+id,
+		"method": "POST",
+		"timeout": 0,
+	};
+
+	$.ajax(settings).done(function(response) {
+		userTable();
+	});
+	}
+}
+

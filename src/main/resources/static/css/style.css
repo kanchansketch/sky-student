@@ -7,14 +7,14 @@
 
 body {
   font-family: 'Nunito', sans-serif;
-  color: #384047;
+  color: #ffffff;
 }
 
 form {
   max-width: 300px;
   margin: 10px auto;
   padding: 10px 20px;
-  background: #f4f7f8;
+  background: #0080c0;
   border-radius: 8px;
 }
 
@@ -140,4 +140,39 @@ body.loading .modal {
 
 body {
   background-color: #e1e1e1;
+ background-image: url("https://www.hertie-school.org/fileadmin/_processed_/9/f/csm_HERTIE_Jobs_ead739c240.jpg");
 }
+
+
+
+
+
+@import url('//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css');
+
+.info-msg,
+.success-msg,
+.warning-msg,
+.error-msg {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 3px 3px 3px 3px;
+  top:0;
+  left:0;
+}
+.info-msg {
+  color: #059;
+  background-color: #BEF;
+}
+.success-msg {
+  color: #270;
+  background-color: #DFF2BF;
+}
+.warning-msg {
+  color: #9F6000;
+  background-color: #FEEFB3;
+}
+.error-msg {
+  color: #D8000C;
+  background-color: #FFBABA;
+}
+

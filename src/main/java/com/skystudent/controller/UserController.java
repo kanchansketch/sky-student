@@ -35,7 +35,7 @@ public class UserController {
 		
 		Users u=this.userRepository.findByUsername(principal.getName());
 		m.addAttribute("username", u.getName());
-		System.out.println(u.getName());
+		//System.out.println(u.getName());
 		return "user";
 	}
 	
@@ -63,7 +63,7 @@ public class UserController {
 	@RequestMapping("/getTaskListByUserId")
 	@ResponseBody
 	public List getTaskListByUserId(Principal principal) {
-		System.out.println(principal.getName());
+		//System.out.println(principal.getName());
 		Users u=this.userRepository.findByUsername(principal.getName());
 		return this.repo.getAllTaskForThisUser(u.getId());
 	}

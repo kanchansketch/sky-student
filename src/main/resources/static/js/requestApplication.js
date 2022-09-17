@@ -33,14 +33,14 @@ $(document).ready(function() {
 		$.ajax(settings).done(function(response) {
 			//console.log(response);
 			var template = `
-		<legend><span class="number">2</span>Fill required filed for service</legend>
-		`;
+							<legend><span class="number">2</span>Fill required filed for service</legend>
+							`;
 			for (var i = 0; i < response.length; i++) {
 				template += `
-          <label>${response[i].fieldName}:</label>
-          <input type="${response[i].filedType}" id="number${i}" name="number${i}" onchange="input(this,${i})" data-label="${response[i].fieldName}">
-          <label></label>
-		`;
+					          <label>${response[i].fieldName}:</label>
+					          <input type="${response[i].filedType}" id="number${i}" name="number${i}" onchange="input(this,${i})" data-label="${response[i].fieldName}">
+					          <label></label>
+							`;
 			}
 			$('#required_document_field').html(template);
 		});
@@ -48,15 +48,6 @@ $(document).ready(function() {
 	});
 
 	$('#finalSubmit').click(function(event) {
-		/*var input = $('#applicant_details input');
-		input.each(function(i, v) {
-			console.log(i + "/" + $(v).val());
-		});
-		var inputq = $('#required_document_field input');
-		inputq.each(function(i, v) {
-			console.log(i + "/" + $(v).val());
-		});*/
-		//$('body').toggleClass('loading')
 		event.preventDefault();
 		saveFiles();
 	});
@@ -71,6 +62,7 @@ function saveFiles() {
 	var serviceId = $('#service_name').val();
 
 	if (!name) {
+		
 		if (!$('.warning-msg').is(':visible')) {
 			$('.warning-msg').text("Name is neccessary.");
 			$('.warning-msg').fadeIn("fast");
@@ -107,8 +99,8 @@ function saveFiles() {
 		return;
 	}
 
-
-
+	
+$('#finalSubmit').attr("disabled",true);
 	var settingspay = {
 		"url": "/request_process/generateOrderId",
 		"method": "GET",
@@ -121,7 +113,7 @@ function saveFiles() {
 			console.log(responseObj);
 			var options = {
 				"key": "rzp_live_RZgMje1ufN1wJU", // Enter the Key ID generated from the Dashboard
-				"amount": "500", // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+				"amount": responseObj.amount, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
 				"currency": "INR",
 				"name": "Kanchan Kumar Sharma",
 				"description": "Transaction for application processing.",
@@ -143,6 +135,7 @@ function saveFiles() {
 					console.log(response.razorpay_signature)
 					$('body').toggleClass('loading')
 					testing(email, phone, serviceId, name);
+					
 				},
 
 
@@ -151,6 +144,7 @@ function saveFiles() {
 			/*document.getElementById('rzp-button1').onclick = function(e) {
 				
 				e.preventDefault();*/
+				$('#finalSubmit').attr("disabled",false);
 			rzp1.open();
 			rzp1.on('payment.failed', function(response) {
 				console.log(response.error.code);
@@ -160,7 +154,7 @@ function saveFiles() {
 				console.log(response.error.reason);
 				console.log(response.error.metadata.order_id);
 				console.log(response.error.metadata.payment_id);
-
+				
 			});
 			//	}
 
@@ -209,6 +203,10 @@ function testing(email, phone, serviceId, name) {
 			$('#required_document_field').children().remove();
 			test = [];
 			$('body').toggleClass('loading')
+			$('#finalSubmit').attr("disabled",false);
+					$('.success-msg').text("Sucessfully submited application.");
+					$('.success-msg').fadeIn("fast");
+					$('.success-msg').fadeOut(8000);
 		});
 	});
 }

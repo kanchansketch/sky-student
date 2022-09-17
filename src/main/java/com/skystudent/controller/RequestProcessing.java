@@ -16,6 +16,7 @@ import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;
 import com.skystudent.entity.TaskRequested;
 import com.skystudent.entity.Task_request_files;
+import com.skystudent.securityConfig.Constant;
 import com.skystudent.service.RequestProcessingService;
 
 @RestController
@@ -40,10 +41,10 @@ public class RequestProcessing {
 	@GetMapping(value="/generateOrderId")
 	public String generateOrder() {
 		try {
-		RazorpayClient razorpay = new RazorpayClient("rzp_live_RZgMje1ufN1wJU", "NcDZ7or61Fc6x3bY0emAMdEY");
+		RazorpayClient razorpay = new RazorpayClient(Constant.api, Constant.secret);
 
 		  JSONObject orderRequest = new JSONObject();
-		  orderRequest.put("amount", 500); // amount in the smallest currency unit
+		  orderRequest.put("amount", Constant.amount); // amount in the smallest currency unit
 		  orderRequest.put("currency", "INR");
 		  orderRequest.put("receipt", "Order to ");
 

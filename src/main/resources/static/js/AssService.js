@@ -1,5 +1,5 @@
 $(document).ready(function() {
-
+tasktable();
 	$('#field_count').change(function() {
 		var temp = ``;
 		var count = $(this).val();
@@ -76,5 +76,52 @@ if($('#service').val().trim()==''){
 	$.ajax(settings).done(function(response) {
 		console.log(response);
 		$('body input').val('');
+		tasktable();
+	});
+}
+////////////////////////////////////////////////////////////////////////
+var table;
+function tasktable() {
+	var MyList = [];
+	var settings = {
+		"url": "/service/get",
+		"method": "GET",
+		"timeout": 0,
+	};
+
+	$.ajax(settings).done(function(response) {
+		//console.log(response);
+		response.forEach((data) => {
+			MyList.push([data.service_name, data.service_description,`<a style="color:red;cursor:pointer;" onclick="deleteS(${data.id})">Delete</a>`]);
+		})
+
+		if (table) {
+			table.destroy();
+		}
+		table = $('#requestList').DataTable({
+			data: MyList,
+			columns: [
+				{ title: 'Service Name' },
+				{ title: 'Description' },
+				{ title: 'Operation' },
+			],
+		});
+
+	});
+
+
+
+
+}
+
+function deleteS(id){
+	var settings = {
+		"url": "/service/delete/"+id,
+		"method": "POST",
+		"timeout": 0,
+	};
+
+	$.ajax(settings).done(function(response) {
+		tasktable();
 	});
 }

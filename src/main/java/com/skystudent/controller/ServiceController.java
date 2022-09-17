@@ -62,6 +62,11 @@ public class ServiceController {
 		return this.services.getServiceField(id);
 	}
 
+	@RequestMapping("/delete/{id}")
+	public void deleteField(@PathVariable Long id) {
+		this.services.deleteById(id);
+	}
+	
 	@RequestMapping("/saveRequest")
 	public TaskRequested saveRequest(@RequestBody TaskRequested request) {
 		System.out.println(request);

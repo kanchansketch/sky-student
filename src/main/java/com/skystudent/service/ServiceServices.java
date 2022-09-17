@@ -89,4 +89,9 @@ public class ServiceServices {
 	public TaskRequested saveRequest(TaskRequested requested) {
 		return this.taskRequestRepo.save(requested);
 	}
+
+	public void deleteById(Long id) {
+		this.servicesRepo.deleteById(id);
+		this.fieldRepo.deleteByServiceId(id);
+	}
 }

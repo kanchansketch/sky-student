@@ -12,30 +12,39 @@ function updateStatus(id, status) {
 	};
 
 	$.ajax(settings1).done(function(response) {
-		console.log(response);
-		if(response){
+		//console.log(response);
+		if (response) {
 			tablee();
-		}else{
+		} else {
 			alert("fail");
 		}
-		
+
 	})
 }
 
 function tablee() {
 
 	var MyList = [];
+	//console.log(sstart + "..." + eenddate);
+	var dateRange = {
+		start: sstart,
+		end: eenddate
+	}
 	var settings = {
 		"url": "/user/getTaskListByUserId",
-		"method": "GET",
+		"method": "POST",
 		"timeout": 0,
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"data": JSON.stringify(dateRange)
 	};
 
 	$.ajax(settings).done(function(response) {
-		console.log(response);
+		///console.log(response);
 		response.forEach((data) => {
-			console.log(data.name);
-			MyList.push([data.name, data.email, data.phone, data.service_name, data.status ? `<a style="color:green" onclick="updateStatus(${data.id},0)">Completed</a>` : `<a style="color:red" onclick="updateStatus(${data.id},1)">Incomplete</a>`, `<a data-toggle="modal" class="modaltoggle" data-target="#exampleModalCenter" data-id="${data.id}">View</a>`]);
+			//console.log(data.name);
+			MyList.push([data.name, data.email, data.phone, data.service_name, data.status ? `<a style="color:green" data-toggle="modal" class="modaltoggle1" data-target="#exampleModalCenter1" data-id="${data.id}">Completed</a>` : `<a style="color:red" data-toggle="modal" class="modaltoggle1" data-target="#exampleModalCenter1" data-id="${data.id}">Incomplete</a>`, `<a data-toggle="modal" class="modaltoggle" data-target="#exampleModalCenter" data-id="${data.id}">View</a>`]);
 		})
 
 		if (table) {
@@ -55,7 +64,7 @@ function tablee() {
 		$('.modaltoggle').click(function() {
 			var id = $(this).data('id');
 			var tableData = $(this).parent().parent().find('td');
-			console.log(tableData);
+			//console.log(tableData);
 
 			$('#modal_email').val($(tableData[1]).text());
 			$('#modal_name').val($(tableData[0]).text());
@@ -71,7 +80,7 @@ function tablee() {
 			};
 
 			$.ajax(settings1).done(function(response) {
-				console.log(response);
+				//console.log(response);
 
 				var xtemp = ``;
 				response.forEach((filee) => {
@@ -84,5 +93,69 @@ function tablee() {
 
 
 
+
+		$('.modaltoggle1').click(function() {
+			var id = $(this).data('id');
+			var tableData = $(this).parent().parent().find('td');
+			//console.log(tableData);
+
+			$('#modal_email1').attr("data-id", id);
+
+			//getFilePathByTaskId
+			var settings1 = {
+				"url": "/service/getFilePathByTaskId/" + id,
+				"method": "GET",
+				"timeout": 0,
+			};
+
+			$.ajax(settings1).done(function(response) {
+				//console.log(response);
+				var xtemp = ``;
+				response.forEach((filee) => {
+					xtemp += `<label for="inputEmail4">Receipt</label><a href="${filee.filename}" class="form-control" download>Download</a><a href="${filee.filename}" class="form-control" target="_blank">View</a>`;
+				})
+				$('#modal_file1').html(xtemp)
+			})
+
+		});
+
+
+
 	});
+}
+var task;
+function input(input, i) {
+	var files = input.files[0];
+	var fr = new FileReader();
+	fr.onload = function() {
+		var base64 = fr.result;
+		task = {
+			file64: base64.replace(base64.substring(0, base64.lastIndexOf(",") + 1), ''),
+			fileType: files.type.replace(files.type.substring(0, files.type.lastIndexOf("/") + 1), ""),
+			requestId: $(input).data("id")
+		}
+	}
+	fr.readAsDataURL(files);
+}
+function save() {
+	var settings1 = {
+		"url": "/request_process/saveReciept",
+		"method": "POST",
+		"timeout": 0,
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"data": JSON.stringify(task),
+	};
+
+	$.ajax(settings1).done(function(response) {
+		//console.log(response);
+		var xtemp = ``;
+		var filee=response;
+			xtemp += `<label for="inputEmail4">Receipt</label><a href="${filee.filename}" class="form-control" download>Download</a><a href="${filee.filename}" class="form-control" target="_blank">View</a>`;
+
+		$('#modal_file1').html(xtemp);
+		updateStatus(filee.requestId,1);
+	})
+
 }

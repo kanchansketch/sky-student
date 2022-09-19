@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -27,13 +28,17 @@ import com.skystudent.dto.User;
 import com.skystudent.entity.Service_required_field;
 import com.skystudent.entity.Services;
 import com.skystudent.entity.TaskRequested;
+import com.skystudent.repository.RecieptRepo;
 import com.skystudent.repository.Services_required_fieldRepo;
+import com.skystudent.repository.Task_requested_repo;
 import com.skystudent.service.ServiceServices;
 
 @RestController
 @RequestMapping("service")
 public class ServiceController {
 
+	@Autowired
+	private RecieptRepo  task_requested_repo;
 	
 	
 	@Autowired
@@ -78,4 +83,10 @@ public class ServiceController {
 		this.services.saveFiles(files,taskId);
 	}
 
+	@RequestMapping("/getFilePathByTaskId/{taskId}")
+	@ResponseBody
+	public List getFilePath(@PathVariable("taskId") Long taskId) {
+		
+		return this.task_requested_repo.findByTask_request_id(taskId);
+	}
 }

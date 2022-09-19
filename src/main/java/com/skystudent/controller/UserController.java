@@ -9,9 +9,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.skystudent.dto.DateRange;
 import com.skystudent.entity.TaskRequested;
 import com.skystudent.entity.Users;
 import com.skystudent.repository.TaskRequestRepo;
@@ -62,9 +64,9 @@ public class UserController {
 	
 	@RequestMapping("/getTaskListByUserId")
 	@ResponseBody
-	public List getTaskListByUserId(Principal principal) {
+	public List getTaskListByUserId(@RequestBody DateRange dateRange,Principal principal) {
 		//System.out.println(principal.getName());
 		Users u=this.userRepository.findByUsername(principal.getName());
-		return this.repo.getAllTaskForThisUser(u.getId());
+		return this.repo.getAllTaskForThisUser1(u.getId(),dateRange.getStart(),dateRange.getEnd());
 	}
 }

@@ -15,11 +15,13 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.skystudent.dto.DateRange;
 import com.skystudent.dto.ServiceWithField;
 import com.skystudent.dto.TaskWithService;
+import com.skystudent.entity.Reciept;
 import com.skystudent.entity.Service_required_field;
 import com.skystudent.entity.Services;
 import com.skystudent.entity.TaskRequested;
 import com.skystudent.entity.TaskUser;
 import com.skystudent.entity.Users;
+import com.skystudent.repository.RecieptRepo;
 import com.skystudent.repository.Services_required_fieldRepo;
 import com.skystudent.repository.TaskRepo;
 import com.skystudent.repository.TaskRequestRepo;
@@ -45,6 +47,9 @@ public class AdminController {
 	
 	@Autowired
 	private TaskRepo taskRepo;
+	
+	@Autowired
+	private RecieptRepo recieptRepo;
 
 	@RequestMapping
 	public String adminPage() {
@@ -166,4 +171,25 @@ public class AdminController {
 		return null;
 	}
 	
+	@Autowired
+	private ServiceServices serviceServices;
+	
+	@PostMapping("/deleteRequest/{id}")
+	@ResponseBody
+	public void deleteRequest(@PathVariable("id") Long id) {
+		ArrayList<String> fileList=new ArrayList<String>();
+		Reciept cc=this.recieptRepo.findByRequestId(id);
+		if(cc!=null) {
+			fileList.add(cc.getFilename());
+		}
+		
+		this.task_requested_repo.findByTask_request_id(id).stream().forEach((x)->{
+			fileList.add(x.getFilepath());
+		});
+		serviceServices.deleteAll(fileList);
+		this.recieptRepo.deleteRequest(id);
+		this.task_requested_repo.deleteRequest(id);
+		this.repo2.deleteRequest(id);
+		this.repo.deleteRequest(id);
+	}
 }

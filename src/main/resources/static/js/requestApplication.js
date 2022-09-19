@@ -60,7 +60,8 @@ function saveFiles() {
 	var email = $('#mail').val();
 	var phone = $('#number').val();
 	var serviceId = $('#service_name').val();
-
+	var pattern = new RegExp("^[7-9][0-9]{9}$");
+  	var mailformat = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
 	if (!name) {
 		
 		if (!$('.warning-msg').is(':visible')) {
@@ -76,9 +77,23 @@ function saveFiles() {
 			$('.warning-msg').fadeOut(8000);
 		}
 		return;
+	}else if (!mailformat.test(email)) {
+		if (!$('.warning-msg').is(':visible')) {
+			$('.warning-msg').text("Email should valid.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		}
+		return;
 	} else if (!phone) {
 		if (!$('.warning-msg').is(':visible')) {
 			$('.warning-msg').text("Phone is neccesary.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		}
+		return;
+	}else if (!pattern.test(phone)) {
+		if (!$('.warning-msg').is(':visible')) {
+			$('.warning-msg').text("Phone should be valid.");
 			$('.warning-msg').fadeIn("fast");
 			$('.warning-msg').fadeOut(8000);
 		}

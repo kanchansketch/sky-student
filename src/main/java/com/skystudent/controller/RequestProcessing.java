@@ -14,10 +14,13 @@ import org.springframework.web.bind.annotation.RestController;
 import com.razorpay.Order;
 import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;
+import com.skystudent.dto.RecieptDto;
+import com.skystudent.entity.Reciept;
 import com.skystudent.entity.TaskRequested;
 import com.skystudent.entity.Task_request_files;
 import com.skystudent.securityConfig.Constant;
 import com.skystudent.service.RequestProcessingService;
+import com.skystudent.service.ServiceServices;
 
 @RestController
 @RequestMapping("request_process")
@@ -25,6 +28,9 @@ public class RequestProcessing {
 
 	@Autowired
 	private RequestProcessingService processingService;
+	
+	@Autowired
+	private ServiceServices service;
 
 	@RequestMapping("/save")
 	public TaskRequested saveRequest(@RequestBody TaskRequested requested) {
@@ -57,6 +63,11 @@ public class RequestProcessing {
 		return null;
 
 		
+	}
+	
+	@RequestMapping("/saveReciept")
+	public Reciept savereciept(@RequestBody RecieptDto reciept) {
+		return this.service.saveReciept(reciept);
 	}
 
 }

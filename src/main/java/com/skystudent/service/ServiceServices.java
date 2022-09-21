@@ -59,6 +59,10 @@ public class ServiceServices {
 	public List getServiceField(Long id) {
 		return this.fieldRepo.findByService_id(id);
 	}
+	
+	public List getServiceFieldList(List<String> id) {
+		return this.fieldRepo.findByService_idList(id);
+	}
 
 	public void saveFiles(TaskFileObject[] files, Long taskId) {
 

@@ -114,9 +114,11 @@ function saveFiles() {
 		return;
 	}
 
-	
+	$('body').toggleClass('loading')
 $('#finalSubmit').attr("disabled",true);
-	var settingspay = {
+testing(email, phone, serviceId, name);
+
+/*	var settingspay = {
 		"url": "/request_process/generateOrderId",
 		"method": "GET",
 		"timeout": 0,
@@ -156,9 +158,7 @@ $('#finalSubmit').attr("disabled",true);
 
 			};
 			var rzp1 = new Razorpay(options);
-			/*document.getElementById('rzp-button1').onclick = function(e) {
-				
-				e.preventDefault();*/
+			
 				$('#finalSubmit').attr("disabled",false);
 			rzp1.open();
 			rzp1.on('payment.failed', function(response) {
@@ -176,7 +176,9 @@ $('#finalSubmit').attr("disabled",true);
 		} else {
 			console.log("retry");
 		}
-	});
+	});*/
+	
+	
 }
 
 function testing(email, phone, serviceId, name) {
@@ -186,7 +188,7 @@ function testing(email, phone, serviceId, name) {
 		service_id: serviceId,
 		name: name
 	}
-	var settings = {
+/*	var settings = {
 		"url": "/service/saveRequest",
 		"method": "POST",
 		"timeout": 0,
@@ -224,7 +226,37 @@ function testing(email, phone, serviceId, name) {
 					$('.success-msg').fadeOut(8000);
 		});
 	});
+	*/
+	
+	var once={
+		request:requestTask,
+		files:test
+	}
+	var settings = {
+		"url": "/service/saveRequestOnce",
+		"method": "POST",
+		"timeout": 0,
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"data": JSON.stringify(once),
+	};
+
+	$.ajax(settings).done(function(response) {
+		console.log(response)
+		$('input').val('');
+			$('#required_document_field').children().remove();
+			test = [];
+			$('body').toggleClass('loading')
+			$('#finalSubmit').attr("disabled",false);
+					$('.success-msg').text("Sucessfully submited application.");
+					$('.success-msg').fadeIn("fast");
+					$('.success-msg').fadeOut(8000);
+	});
 }
+
+
+
 function input(input, i) {
 	var files = input.files[0];
 	var fr = new FileReader();

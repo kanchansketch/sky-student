@@ -10,7 +10,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class FilesStorageServiceImpl {
-	private final Path root = Paths.get("uploads/images");
+	private final Path root = Paths.get("uploads/files");
 
 	public String save(MultipartFile file) {
 		try {

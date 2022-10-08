@@ -3,46 +3,269 @@
 <head>
 <meta charset="ISO-8859-1">
 <title>Admin Page</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+<link rel = "icon" href = 
+"/css/logo.png" 
+        type = "image/x-icon">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+	integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+	crossorigin="anonymous">
 <!-- <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script> -->
- <script src="/js/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.12.1/datatables.min.css"/>
-<script type="text/javascript" src="https://cdn.datatables.net/v/dt/dt-1.12.1/datatables.min.js"></script>
+<script src="/js/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" type="text/css"
+	href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<script
+	src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+	integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+	crossorigin="anonymous"></script>
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+	integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+	crossorigin="anonymous"></script>
+<link rel="stylesheet" type="text/css"
+	href="https://cdn.datatables.net/v/dt/dt-1.12.1/datatables.min.css" />
+<script type="text/javascript"
+	src="https://cdn.datatables.net/v/dt/dt-1.12.1/datatables.min.js"></script>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <a class="navbar-brand" href="#">Admin</a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
+	<nav class="navbar navbar-expand-lg navbar-light bg-light">
+		
+		<img class="navbar-brand" th:src="@{/css/logo.png}" height="50px"/>
+		<button class="navbar-toggler" type="button" data-toggle="collapse"
+			data-target="#navbarSupportedContent"
+			aria-controls="navbarSupportedContent" aria-expanded="false"
+			aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+
+		<div class="collapse navbar-collapse" id="navbarSupportedContent">
+			<ul class="navbar-nav mr-auto">
+			<li class="nav-item active">
+			<a class="nav-link" href="/admin">Admin</a>
+				</li>
+			
+				<li class="nav-item "><a class="nav-link"
+					href="/admin/createUser">CreateUser <span class="sr-only">(current)</span></a>
+				</li>
+				<li class="nav-item"><a class="nav-link"
+					href="/admin/assignTask">Assign Task</a></li>
+				<li class="nav-item"><a class="nav-link disabled"
+					href="/admin/addService">Add Service</a></li>
+			</ul>
+			<!-- <form class="form-inline my-2 my-lg-0">
+				<input class="form-control mr-sm-2" type="search"
+					placeholder="Search" aria-label="Search">
+				<button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+			</form> -->
+			<form class="form-inline my-2 my-lg-0">
+				<a class="btn btn-outline-success my-2 my-sm-0" href="/logout">Logout</a>
+			</form>
+		</div>
+	</nav>
+
+
+	<div class="container p-4 ">
+	<div class="input-group">
+	<div id="reportrange"
+		style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 35%;">
+		<i class="fa fa-calendar"></i>&nbsp; <span></span> <i
+			class="fa fa-caret-down"></i>
+	</div>
+	<button type="button" id="Idserach" class="btn btn-primary">
+    <i class="fa fa-search"></i>
   </button>
+	</div>
+	
+	</div>
 
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav mr-auto">
-      <li class="nav-item active">
-        <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#">Link</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link disabled" href="#">Disabled</a>
-      </li>
-    </ul>
-    <form class="form-inline my-2 my-lg-0">
-      <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
-      <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
-    </form>
-  </div>
-</nav>
-<h1>Admin Page</h1>
+	<div class=" p-5">
+	<h2 class="text-center">Requests Recieved Table</h2>
+		<table class="table table-striped" id="requestList">
+		</table>
+	</div>
 
-<div class="container">
-<table class="table table-striped" id="requestList">
-</table>
-</div>
-<script src="/js/admin.js"></script>
+
+
+
+
+	<!-- Modal -->
+	<div class="modal fade" id="exampleModalCenter" tabindex="-1"
+		role="dialog" aria-labelledby="exampleModalCenterTitle"
+		aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-lg"
+			role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="exampleModalCenterTitle">Request
+						Details</h5>
+					<button type="button" class="close" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body">
+
+					<form>
+						<div class="form-row">
+							<div class="form-group col-md-6">
+								<label for="inputEmail4">Email</label> <input type="text"
+									class="form-control" id="modal_email" placeholder="Email"
+									readonly="readonly">
+							</div>
+							<div class="form-group col-md-6">
+								<label for="inputPassword4">Name</label> <input type="text"
+									class="form-control" id="modal_name" placeholder="Password"
+									readonly="readonly">
+							</div>
+						</div>
+						<div class="form-row">
+							<div class="form-group col-md-6">
+								<label for="inputEmail4">Phone</label> <input type="Test"
+									class="form-control" id="modal_phone" placeholder="Email"
+									readonly="readonly">
+							</div>
+							<div class="form-group col-md-6">
+								<label for="inputPassword4">Service</label> <input type="text"
+									class="form-control" id="modal_service" placeholder="Password"
+									readonly="readonly">
+							</div>
+						</div>
+						<div class="form-row">
+							<div class="form-group col-md-6">
+								<label for="inputEmail4">Status</label> <input type="text"
+									class="form-control" id="modal_status" placeholder="Email"
+									readonly="readonly">
+							</div>
+						</div>
+						<div class="form-row">
+							<div class="form-group col-md-6" id="modal_file"></div>
+						</div>
+					</form>
+
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary"
+						data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
+	
+	
+	<!-- ///////////////////////////////////////////////////////////////////////////////////////////////////////-->
+	
+	
+	
+	
+		<div class="modal fade" id="exampleModalCenter1" tabindex="-1"
+		role="dialog" aria-labelledby="exampleModalCenterTitle"
+		aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-lg"
+			role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="exampleModalCenterTitle">Update Receipt</h5>
+					<button type="button" class="close" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body">
+					
+						<form>
+							<div class="form-row">
+								<div class="form-group col-md-6">
+									<label for="inputEmail4">Upload receipt</label> <input type="file" name="file"
+										class="form-control" id="modal_email1" placeholder="Receipt" onchange="input(this)" data-id="">
+								</div>
+								<div class="form-group col-md-6">
+									<button type="button" 
+										class="form-control" onclick="save()">Save</button>
+								</div>
+							</div>
+							<div class="form-row">
+								<div class="form-group col-md-6" id="modal_file1">
+									
+								</div>
+							</div>
+						</form>
+					
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary"
+						data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
+	<!-- ///////////////////////////////////////////////////////////////////////////////////////////////////////-->
+	
+	
+	
+	
+	
+	
+
+	<script type="text/javascript">
+	var sstart;
+	var eenddate;
+		$(function() {
+
+			var start = moment().subtract(0, 'days');
+			var end = moment();
+
+			function cb(start, end) {
+				$('#reportrange span').html(
+						start.format('MMMM D, YYYY') + ' - '
+								+ end.format('MMMM D, YYYY'));
+				console.log(start.format('DD-MM-YYYY')+"......."+end.format('DD-MM-YYYY'));
+				sstart=start.format('YYYY-MM-DD'); 
+				eenddate=end.format('YYYY-MM-DD')+" 23:59:59";
+			}
+
+			$('#reportrange').daterangepicker(
+					{
+						startDate : start,
+						endDate : end,
+						ranges : {
+							'Today' : [ moment(), moment() ],
+							'Yesterday' : [ moment().subtract(1, 'days'),
+									moment().subtract(1, 'days') ],
+							'Last 7 Days' : [ moment().subtract(6, 'days'),
+									moment() ],
+							'Last 30 Days' : [ moment().subtract(29, 'days'),
+									moment() ],
+							'This Month' : [ moment().startOf('month'),
+									moment().endOf('month') ],
+							'Last Month' : [
+									moment().subtract(1, 'month').startOf(
+											'month'),
+									moment().subtract(1, 'month')
+											.endOf('month') ]
+						}
+					}, cb);
+
+			cb(start, end);
+			
+			$('#Idserach').click(function(){
+				tablee();
+			})
+
+		});
+	</script>
+
+	<!-- <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script> -->
+	<script type="text/javascript"
+		src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+	<script type="text/javascript"
+		src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+
+	<script src="/js/admin.js"></script>
 </body>
 </html>

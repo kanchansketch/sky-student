@@ -16,24 +16,31 @@ import java.util.UUID;
 import org.apache.tomcat.util.codec.binary.Base64;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.skystudent.dto.SaveRequestOnce;
 import com.skystudent.dto.TaskFileObject;
 import com.skystudent.dto.User;
 import com.skystudent.entity.Service_required_field;
 import com.skystudent.entity.Services;
 import com.skystudent.entity.TaskRequested;
+import com.skystudent.repository.RecieptRepo;
 import com.skystudent.repository.Services_required_fieldRepo;
+import com.skystudent.repository.Task_requested_repo;
 import com.skystudent.service.ServiceServices;
 
 @RestController
 @RequestMapping("service")
 public class ServiceController {
 
+	@Autowired
+	private RecieptRepo  task_requested_repo;
 	
 	
 	@Autowired
@@ -56,12 +63,24 @@ public class ServiceController {
 	public List getAll() {
 		return this.services.getAll();
 	}
+	
+	
+	@RequestMapping("/getlist")
+	public List getAllList() {
+		this.services.getServiceFieldList(null);
+		return this.services.getAll();
+	}
 
 	@RequestMapping("/get/{id}")
 	public List getField(@PathVariable Long id) {
 		return this.services.getServiceField(id);
 	}
 
+	@RequestMapping("/delete/{id}")
+	public void deleteField(@PathVariable Long id) {
+		this.services.deleteById(id);
+	}
+	
 	@RequestMapping("/saveRequest")
 	public TaskRequested saveRequest(@RequestBody TaskRequested request) {
 		System.out.println(request);
@@ -73,4 +92,17 @@ public class ServiceController {
 		this.services.saveFiles(files,taskId);
 	}
 
+	@RequestMapping("/getFilePathByTaskId/{taskId}")
+	@ResponseBody
+	public List getFilePath(@PathVariable("taskId") Long taskId) {
+		
+		return this.task_requested_repo.findByTask_request_id(taskId);
+	}
+	
+	@PostMapping("/saveRequestOnce")
+	public TaskRequested saveRequestOnce(@RequestBody SaveRequestOnce requestOnce) {
+		TaskRequested request=this.services.saveRequest(requestOnce.getRequest());
+		this.services.saveFiles(requestOnce.getFiles(),request.getId());
+		return request;
+	}
 }

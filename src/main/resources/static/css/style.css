@@ -7,14 +7,14 @@
 
 body {
   font-family: 'Nunito', sans-serif;
-  color: #384047;
+  color: #ffffff;
 }
 
 form {
-  max-width: 300px;
-  margin: 10px auto;
+  max-width: 100%;
+  margin: 0px 0px;
   padding: 10px 20px;
-  background: #f4f7f8;
+  background: #0080c0;
   border-radius: 8px;
 }
 
@@ -76,7 +76,7 @@ button {
 }
 
 fieldset {
-  margin-bottom: 30px;
+ /*  margin-bottom: 30px; */
   border: none;
 }
 
@@ -112,7 +112,70 @@ label.light {
 @media screen and (min-width: 480px) {
 
   form {
-    max-width: 480px;
-  }
+  max-width: 480px;
+  margin: 10px auto;
+  padding: 10px 20px;
+  background: #0080c0;
+  border-radius: 8px;
+}
 
 }
+
+.modal {
+    display:    none;
+    position:   fixed;
+    z-index:    1000;
+    top:        0;
+    left:       0;
+    height:     100%;
+    width:      100%;
+    background: rgba( 255, 255, 255, .8 )
+    url('https://i.stack.imgur.com/FhHRx.gif')
+    50% 50%
+    no-repeat;
+}
+body.loading {
+    overflow: hidden;
+}
+body.loading .modal {
+    display: block;
+}
+
+body {
+  background-color: #e1e1e1;
+ background-image: url("https://www.hertie-school.org/fileadmin/_processed_/9/f/csm_HERTIE_Jobs_ead739c240.jpg");
+}
+
+
+
+
+
+@import url('//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css');
+
+.info-msg,
+.success-msg,
+.warning-msg,
+.error-msg {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 3px 3px 3px 3px;
+  top:0;
+  left:0;
+}
+.info-msg {
+  color: #059;
+  background-color: #BEF;
+}
+.success-msg {
+  color: #270;
+  background-color: #DFF2BF;
+}
+.warning-msg {
+  color: #9F6000;
+  background-color: #FEEFB3;
+}
+.error-msg {
+  color: #D8000C;
+  background-color: #FFBABA;
+}
+

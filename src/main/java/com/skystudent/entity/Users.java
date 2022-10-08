@@ -21,8 +21,8 @@ public class Users {
 	private String name;
 	private String username;
 	private String password;
-	private String enabled;
-	private String role;
+	private String enabled="1";
+	private String role="ROLE_USER";
 	public Long getId() {
 		return Id;
 	}

@@ -28,7 +28,7 @@ public class SpringSecurityConfig extends WebSecurityConfigurerAdapter {
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
 		http.csrf().disable().authorizeRequests()
-				.antMatchers("/admin/**").hasRole("ADMIN")
+				.antMatchers("/admin/**","/swagger-ui.html/**").hasRole("ADMIN")
 				.antMatchers("/user/**").hasRole("USER")
 				.antMatchers("/asset/**", "/css/**", "/js/**", "/","/service/**","/request_process/**","/files/**").permitAll()
 				.anyRequest().authenticated().and().formLogin()

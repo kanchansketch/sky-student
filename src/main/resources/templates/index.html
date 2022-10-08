@@ -26,7 +26,10 @@
 				 <label for="mail">Email:</label> <input
 				type="email" id="mail" name="user_email" required="required"> <label
 				for="password">Phone:</label> <input type="number" id="number"
-				name="number" pattern="((\+*)((0[ -]*)*|((91 )*))((\d{12})+|(\d{10})+))|\d{5}([- ]*)\d{6}" required="required"> <label for="job">Select service:</label> <select
+				name="number" pattern="((\+*)((0[ -]*)*|((91 )*))((\d{12})+|(\d{10})+))|\d{5}([- ]*)\d{6}" required="required"> 
+				
+				
+				<label for="job">Select service:</label> <select
 				id="service_name" name="service_name">
 				<!--       <option value="" style="display: none;">Select Service</option>
               <option value="aadhar_phone_update">Update Phone Number</option>
@@ -35,6 +38,7 @@
               <option value="resident_certificate">Residential certificate</option>
             -->
 			</select>
+			<h4 id="price_id" style=" text-align: justify;font-family: 'Times New Roman', Times, serif;"></h4>
 		</fieldset>
 		 <fieldset id="required_document_field">
 			<div class="d-flex justify-content-center">
@@ -48,15 +52,15 @@
 		<div style="text-align: center;"><a style="color:white;text-decoration: none;"  href="https://merchant.razorpay.com/policy/KITrZF6MdsAlgQ/refund" target="_blank">Cancellation & Refund Policy</a> || <a style="color:white;text-decoration: none;" href="https://merchant.razorpay.com/policy/KITrZF6MdsAlgQ/shipping">Shipping & Delivery Policy</a></div>
 	</form>
 	
-	<div class="success-msg" style="width:20%;display: none;position: fixed;">
+	<div class="success-msg" style="width:50%;display: none;position: fixed;">
   <i class="fa fa-check"></i>
   This is a success message.
 </div>
-<div class="warning-msg" style="width:20%;display: none;position: fixed;">
+<div class="warning-msg" style="width:50%;display: none;position: fixed;">
   <i class="fa fa-warning"></i>
   This is a warning message.
 </div>
-<div class="error-msg" style="width:20%;display: none;position: fixed;">
+<div class="error-msg" style="width:50%;display: none;position: fixed;">
   <i class="fa fa-times-circle"></i>
   This is a error message.
 </div>

@@ -12,6 +12,7 @@ public class Services {
 	private Long id;
 	private String service_name;
 	private String service_description;
+	private Integer price;
 	public Long getId() {
 		return id;
 	}
@@ -30,10 +31,16 @@ public class Services {
 	public void setService_description(String service_description) {
 		this.service_description = service_description;
 	}
+	public Integer getPrice() {
+		return price;
+	}
+	public void setPrice(Integer price) {
+		this.price = price;
+	}
 	@Override
 	public String toString() {
 		return "Services [id=" + id + ", service_name=" + service_name + ", service_description=" + service_description
-				+ "]";
+				+ ", price=" + price + "]";
 	}
 	
 	

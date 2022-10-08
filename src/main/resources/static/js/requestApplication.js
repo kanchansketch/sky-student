@@ -1,6 +1,7 @@
 /**
  * 
  */
+ var noOfDocuments=0;
 var test = [];
 $(document).ready(function() {
 	//console.log("hello world! into resitrationApplication.js");
@@ -18,6 +19,13 @@ $(document).ready(function() {
 		}
 
 		$('#service_name').html(template1)
+		$('#service_name').change(function() {
+			for (var i = 0; i < response.length; i++) {
+				if(response[i].id==$(this).val()){
+					$('#price_id').text(`This service price is ${response[i].price},but take initial payment first as 50 rupees. We will contact you for remain payment when final form submission start.`);
+				}
+			}
+		});
 	});
 
 
@@ -32,6 +40,7 @@ $(document).ready(function() {
 
 		$.ajax(settings).done(function(response) {
 			//console.log(response);
+			noOfDocuments=0;
 			var template = `
 							<legend><span class="number">2</span>Fill required filed for service</legend>
 							`;
@@ -41,6 +50,7 @@ $(document).ready(function() {
 					          <input type="${response[i].filedType}" id="number${i}" name="number${i}" onchange="input(this,${i})" data-label="${response[i].fieldName}">
 					          <label></label>
 							`;
+							noOfDocuments++;
 			}
 			$('#required_document_field').html(template);
 		});
@@ -67,7 +77,7 @@ function saveFiles() {
 		if (!$('.warning-msg').is(':visible')) {
 			$('.warning-msg').text("Name is neccessary.");
 			$('.warning-msg').fadeIn("fast");
-			$('.warning-msg').fadeOut(8000);
+			$('.warning-msg').fadeOut(5000);
 		}
 		return;
 	} else if (!email) {
@@ -112,13 +122,20 @@ function saveFiles() {
 			$('.warning-msg').fadeOut(8000);
 		}
 		return;
+	} else if (test.length<noOfDocuments) {
+		if (!$('.warning-msg').is(':visible')) {
+			$('.warning-msg').text("Please upload all document.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		}
+		return;
 	}
 
-	$('body').toggleClass('loading')
+	//$('body').toggleClass('loading')
 $('#finalSubmit').attr("disabled",true);
-testing(email, phone, serviceId, name);
+//testing(email, phone, serviceId, name);
 
-/*	var settingspay = {
+	var settingspay = {
 		"url": "/request_process/generateOrderId",
 		"method": "GET",
 		"timeout": 0,
@@ -176,7 +193,7 @@ testing(email, phone, serviceId, name);
 		} else {
 			console.log("retry");
 		}
-	});*/
+	});
 	
 	
 }
@@ -246,6 +263,8 @@ function testing(email, phone, serviceId, name) {
 		console.log(response)
 		$('input').val('');
 			$('#required_document_field').children().remove();
+			$('#price_id').text('');
+			$('#service_name').find(":selected").removeAttr('selected');
 			test = [];
 			$('body').toggleClass('loading')
 			$('#finalSubmit').attr("disabled",false);
@@ -259,10 +278,17 @@ function testing(email, phone, serviceId, name) {
 
 function input(input, i) {
 	var files = input.files[0];
+	
+	if(files.size>3145728){
+		$(input).val(null);
+		$('.warning-msg').text("File size greater than 3 MB.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		return;
+	}
 	var fr = new FileReader();
 	fr.onload = function() {
 		var base64 = fr.result;
-
 		var task = {
 			filename: $(input).data('label'),
 			base64Data: base64.replace(base64.substring(0, base64.lastIndexOf(",") + 1), ''),

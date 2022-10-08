@@ -11,8 +11,8 @@ body {
 }
 
 form {
-  max-width: 300px;
-  margin: 10px auto;
+  max-width: 100%;
+  margin: 0px 0px;
   padding: 10px 20px;
   background: #0080c0;
   border-radius: 8px;
@@ -76,7 +76,7 @@ button {
 }
 
 fieldset {
-  margin-bottom: 30px;
+ /*  margin-bottom: 30px; */
   border: none;
 }
 
@@ -112,11 +112,14 @@ label.light {
 @media screen and (min-width: 480px) {
 
   form {
-    max-width: 480px;
-  }
-
+  max-width: 480px;
+  margin: 10px auto;
+  padding: 10px 20px;
+  background: #0080c0;
+  border-radius: 8px;
 }
 
+}
 
 .modal {
     display:    none;

@@ -11,7 +11,7 @@
 	</parent>
 	<groupId>com.sky-student</groupId>
 	<artifactId>sky-student</artifactId>
-	<version>1</version>
+	<version>1.1</version>
 	<name>Sky-Student</name>
 	<description>com.sky-student</description>
 	<properties>
@@ -29,6 +29,10 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-thymeleaf</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-cache</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

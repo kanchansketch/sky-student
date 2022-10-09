@@ -17,6 +17,8 @@ import org.apache.tomcat.util.codec.binary.Base64;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -56,6 +58,7 @@ public class ServiceController {
 	private Services_required_fieldRepo required_field;
 
 	@RequestMapping("/save")
+	@CacheEvict("service")
 	public Services saveService(@RequestBody Services services) {
 		logger.info("saving service  {}",services);
 		return this.services.save(services);
@@ -68,6 +71,7 @@ public class ServiceController {
 	}
 
 	@RequestMapping("/get")
+	@Cacheable("service")
 	public List getAll() {
 		return this.services.getAll();
 	}
@@ -86,6 +90,7 @@ public class ServiceController {
 	}
 
 	@RequestMapping("/delete/{id}")
+	@CacheEvict("service")
 	public void deleteField(@PathVariable Long id) {
 		logger.info("Service deleted {} ",id);
 		this.services.deleteById(id);

@@ -146,11 +146,11 @@ $('#finalSubmit').attr("disabled",true);
 			var responseObj = JSON.parse(response);
 			console.log(responseObj);
 			var options = {
-				"key": "rzp_live_RZgMje1ufN1wJU", // Enter the Key ID generated from the Dashboard
+				"key": "rzp_live_hvTpbmxMlhagWu", // Enter the Key ID generated from the Dashboard
 				"amount": responseObj.amount, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
 				"currency": "INR",
-				"name": "Kanchan Kumar Sharma",
-				"description": "Transaction for application processing.",
+				"name": "Kishan Kumar Sharma",
+				"description": "  Processing fee.",
 				"order_id": responseObj.id, //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
 				"prefill": {
 					"name": name,
@@ -194,7 +194,7 @@ $('#finalSubmit').attr("disabled",true);
 			console.log("retry");
 		}
 	});
-	
+
 	
 }
 

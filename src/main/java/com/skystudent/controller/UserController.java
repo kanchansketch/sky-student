@@ -4,7 +4,12 @@ import java.security.Principal;
 import java.util.List;
 import java.util.Optional;
 
+import javax.servlet.http.HttpServletRequest;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.server.ServletServerHttpRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.ui.ModelMap;
@@ -23,6 +28,8 @@ import com.skystudent.repository.UserRepository;
 @Controller
 @RequestMapping("/user")
 public class UserController {
+	private static final Logger logger=LoggerFactory.getLogger(UserController.class);
+	
 	@Autowired
 	private TaskRequestRepo repo;
 	
@@ -33,8 +40,8 @@ public class UserController {
 	private UserRepository userRepository;
 	
 	@RequestMapping
-	public String userPage(Principal principal,ModelMap  m) {
-		
+	public String userPage(Principal principal,ModelMap  m,HttpServletRequest req) {
+		logger.info("User {} login at ip {}",principal.getName(),req.getRemoteAddr());
 		Users u=this.userRepository.findByUsername(principal.getName());
 		m.addAttribute("username", u.getName());
 		//System.out.println(u.getName());
@@ -45,6 +52,7 @@ public class UserController {
 	@RequestMapping("/saveStatus/{taskId}/{status}")
 	@ResponseBody
 	public boolean updateStatus(@PathVariable("taskId") Long taskId,@PathVariable("status") Long status) {
+		logger.info("Task {} status to {} updating",taskId,status);
 		Optional<TaskRequested> s=repo.findById(taskId);
 		if(s.isPresent()) {
 			TaskRequested task=s.get();

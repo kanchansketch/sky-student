@@ -1,9 +1,14 @@
 package com.skystudent.controller;
 
+import java.security.Principal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import javax.servlet.http.HttpServletRequest;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,6 +38,8 @@ import com.skystudent.service.ServiceServices;
 @RequestMapping("/admin")
 public class AdminController {
 
+	private static final Logger logger=LoggerFactory.getLogger(AdminController.class);
+	
 	@Autowired
 	private TaskRequestRepo repo;
 
@@ -65,6 +72,9 @@ public class AdminController {
 	@RequestMapping("/getAllByDateRange")
 	@ResponseBody
 	public List getRequestsByDateRange(@RequestBody DateRange dateRange) {
+		
+		logger.info("Task information requested ");
+		
 		List s=this.repo.findAllWithServicesDateRange(dateRange.getStart(),dateRange.getEnd());
 		return s;
 	}
@@ -72,16 +82,19 @@ public class AdminController {
 	@RequestMapping("/getAllPending")
 	@ResponseBody
 	public List getRequestsPending() {
+		logger.info("Get all pending requests");
 		return this.repo.findByStatus();
 	}
 
 	@RequestMapping("/createUser")
-	public String getCreateUserPage() {
+	public String getCreateUserPage(Principal principal,HttpServletRequest request) {
+		logger.info("Create user page caller by {}  from ip {}",principal.getName(),request.getRemoteAddr());
 		return "createUser";
 	}
 
 	@RequestMapping("/assignTask")
-	public String assignTask() {
+	public String assignTask(Principal principal,HttpServletRequest request) {
+		logger.info("Assign task page caller by {}  from ip {}",principal.getName(),request.getRemoteAddr());
 		return "assignTask";
 	}
 
@@ -93,13 +106,15 @@ public class AdminController {
 
 	@RequestMapping("/saveUser")
 	@ResponseBody
-	public Users saveUser(@RequestBody Users users) {
+	public Users saveUser(@RequestBody Users users,Principal principal,HttpServletRequest request) {
+		logger.info("User saving by {}  from ip {} user {}",principal.getName(),request.getRemoteAddr(),users);
 		return this.userRepository.save(users);
 	}
 
 	@RequestMapping("/assignTaskToUser")
 	@ResponseBody
-	public TaskUser assigntaskToUser(@RequestBody TaskUser taskUser) {
+	public TaskUser assigntaskToUser(@RequestBody TaskUser taskUser,Principal principal,HttpServletRequest request) {
+		logger.info("Assign task  by {}  from ip {} taskuser {}",principal.getName(),request.getRemoteAddr(),taskUser);
 		return this.repo2.save(taskUser);
 	}
 
@@ -146,6 +161,9 @@ public class AdminController {
 	@RequestMapping("/saveServiceWithfield")
 	@ResponseBody
 	public ServiceWithField saveService(@RequestBody ServiceWithField services) {
+		
+		logger.info("saving services with field {}",services);
+		
 		Services service=this.services.save(services.getService());
 		ArrayList<Service_required_field> list=new ArrayList<>();
 		for (Service_required_field element : services.getFields()) {
@@ -160,6 +178,9 @@ public class AdminController {
 	@PostMapping("/desableUser/{id}")
 	@ResponseBody
 	public Users desableUser(@PathVariable("id") Long id) {
+		
+		logger.info("User is desabling id {}",id);
+		
 		Optional<Users> user=this.userRepository.findById(id);
 		if(user.isPresent()) {
 			Users u=user.get();
@@ -177,6 +198,9 @@ public class AdminController {
 	@PostMapping("/deleteRequest/{id}")
 	@ResponseBody
 	public void deleteRequest(@PathVariable("id") Long id) {
+		
+		logger.info("Deleting request id {}",id);
+		
 		ArrayList<String> fileList=new ArrayList<String>();
 		Reciept cc=this.recieptRepo.findByRequestId(id);
 		if(cc!=null) {

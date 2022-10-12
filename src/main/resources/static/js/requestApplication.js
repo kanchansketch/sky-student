@@ -146,7 +146,7 @@ $('#finalSubmit').attr("disabled",true);
 			var responseObj = JSON.parse(response);
 			console.log(responseObj);
 			var options = {
-				"key": "rzp_live_hvTpbmxMlhagWu", // Enter the Key ID generated from the Dashboard
+				"key": "rzp_live_J9bnZBGPHoUG4C", // Enter the Key ID generated from the Dashboard
 				"amount": responseObj.amount, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
 				"currency": "INR",
 				"name": "Kishan Kumar Sharma",

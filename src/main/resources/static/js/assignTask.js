@@ -14,8 +14,10 @@ function save() {
 	var taskId = $('#task').val();
 	var user_id = $('#username').val();
 	if (!taskId) {
+		alert("select task");
 		return;
 	} else if (!user_id) {
+		alert("select user");
 		return;
 	}
 	var task_user = {
@@ -34,7 +36,12 @@ function save() {
 
 	$.ajax(settings).done(function(response) {
 		console.log(response);
-		userTable();
+		if(response.status=='success'){
+			userTable();
+		}else{
+			alert("something went wrong");
+		}
+		
 	});
 
 }
@@ -49,6 +56,7 @@ function userTable() {
 	var template = ``;
 	$.ajax(settings).done(function(response) {
 		//console.log(response);
+		template += `<option value="" style="display:none;">Select User</option>`;
 		response.forEach((data) => {
 			template += `<option value="${data.id}">${data.name}</option>`;
 		});

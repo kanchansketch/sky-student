@@ -1,9 +1,11 @@
 package com.skystudent.entity;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.UniqueConstraint;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -19,6 +21,8 @@ public class Users {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long Id;
 	private String name;
+	
+	@Column(unique = true,length = 20,nullable = false)
 	private String username;
 	private String password;
 	private String enabled="1";

@@ -43,7 +43,7 @@ function tablee() {
 	$.ajax(settings).done(function(response) {
 		//console.log(response);
 		response.forEach((data) => {
-		//console.log(data.name);
+			//console.log(data.name);
 			MyList.push([data.name, data.email, data.phone, data.service_name, data.status ? `<a style="color:green" data-toggle="modal" class="modaltoggle1" data-target="#exampleModalCenter1" data-id="${data.id}">Completed</a>` : `<a style="color:red" data-toggle="modal" class="modaltoggle1" data-target="#exampleModalCenter1" data-id="${data.id}">Incomplete</a>`, `<a data-toggle="modal" class="modaltoggle" data-target="#exampleModalCenter" data-id="${data.id}">View</a>|<a  onclick="deleteRequest(${data.id})">Delete</a>`, data.time]);
 		})
 
@@ -165,9 +165,9 @@ function save() {
 }
 
 
-function deleteRequest(id){
+function deleteRequest(id) {
 	var settings1 = {
-		"url": "/admin/deleteRequest/"+id,
+		"url": "/admin/deleteRequest/" + id,
 		"method": "POST",
 		"timeout": 0,
 	};
@@ -175,4 +175,23 @@ function deleteRequest(id){
 	$.ajax(settings1).done(function(response) {
 		tablee();
 	})
+}
+
+
+function setPrice() {
+	var price = $('#intial_price').val();
+	if (price < 1 || price.length <= 0) {
+		alert("Please provide valid price!");
+	} else {
+		console.log("updating price "+price)
+		var settings1 = {
+			"url": "/admin/setIntialPrice/" + price,
+			"method": "POST",
+			"timeout": 0,
+		};
+
+		$.ajax(settings1).done(function(response) {
+			//alert("Success  "+response);
+		})
+	}
 }

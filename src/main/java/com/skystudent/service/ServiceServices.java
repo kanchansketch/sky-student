@@ -9,6 +9,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import org.apache.tomcat.util.codec.binary.Base64;
@@ -16,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.skystudent.dto.RecieptDto;
+import com.skystudent.dto.ServicesAndFields;
 import com.skystudent.dto.TaskFileObject;
 import com.skystudent.entity.Reciept;
 import com.skystudent.entity.Service_required_field;
@@ -69,7 +71,7 @@ public class ServiceServices {
 		ArrayList<Task_request_files> taskRequests = new ArrayList<>();
 
 		for (TaskFileObject taskFileObject : files) {
-			System.out.println(Arrays.toString(files));
+		///	System.out.println(Arrays.toString(files));
 			try {
 				String filename = UUID.randomUUID() + "." + taskFileObject.getFileType();
 				File myObj = new File(this.root.toUri());
@@ -141,6 +143,21 @@ public class ServiceServices {
 			}
 		});
 	}
+	
+	
+	/*
+	 * public List<ServicesAndFields> getAllServicesAndfields() {
+	 * List<ServicesAndFields> servicefiled=new ArrayList<ServicesAndFields>();
+	 * List<List<Map<String, Object>>>
+	 * list=this.recieptRepo.getAllServiceAndField(); List<Service_required_field>
+	 * field=new ArrayList<Service_required_field>(); Services services=new
+	 * Services(); list.stream().forEach(list2->{ list2.forEach(map->{
+	 * if(!map.get("id").equals(services.getId())) { services.setId((Long)
+	 * map.get("id")); services.setPrice((Integer) map.get("price"));
+	 * services.setService_name((String) map.get("service_name"));
+	 * services.setService_description((String) map.get("service_description")); }
+	 * }); }); return null; }
+	 */
 }
 
 

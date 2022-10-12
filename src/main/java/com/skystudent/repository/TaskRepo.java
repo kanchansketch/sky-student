@@ -17,7 +17,7 @@ public interface TaskRepo extends JpaRepository<TaskUser,Long>{
 	@Transactional
 	@Modifying
 	@Query(value="delete from task_user  where user_id=:id and request_id in (select r.id from task_requested r where r.status=0 and r.id in (select u.request_id from task_user u where u.user_id=:id))",nativeQuery = true)
-	void findByUserid(@PathParam("id") Long id);
+	void deleteByUserid(@PathParam("id") Long id);
 
 	@Modifying
 	@Transactional

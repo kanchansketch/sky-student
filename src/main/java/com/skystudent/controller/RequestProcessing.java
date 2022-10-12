@@ -1,14 +1,12 @@
 package com.skystudent.controller;
 
 import org.json.JSONObject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.razorpay.Order;
@@ -26,6 +24,9 @@ import com.skystudent.service.ServiceServices;
 @RequestMapping("request_process")
 public class RequestProcessing {
 
+	private static final Logger logger=LoggerFactory.getLogger(RequestProcessing.class);
+	
+	
 	@Autowired
 	private RequestProcessingService processingService;
 	
@@ -34,7 +35,7 @@ public class RequestProcessing {
 
 	@RequestMapping("/save")
 	public TaskRequested saveRequest(@RequestBody TaskRequested requested) {
-
+		logger.info("Task Request saving {}",requested);
 		return processingService.save(requested);
 	}
 	
@@ -46,6 +47,8 @@ public class RequestProcessing {
 	
 	@GetMapping(value="/generateOrderId")
 	public String generateOrder() {
+		logger.info("Order generating");
+		
 		try {
 		RazorpayClient razorpay = new RazorpayClient(Constant.api, Constant.secret);
 
@@ -55,6 +58,7 @@ public class RequestProcessing {
 		  orderRequest.put("receipt", "Order to ");
 
 		  Order order = razorpay.orders.create(orderRequest);
+		  System.out.println( order.toString());
 		  return order.toString();
 		} catch (RazorpayException e) {
 		  // Handle Exception
@@ -67,6 +71,7 @@ public class RequestProcessing {
 	
 	@RequestMapping("/saveReciept")
 	public Reciept savereciept(@RequestBody RecieptDto reciept) {
+		logger.info("Updating status and saving reciept.");
 		return this.service.saveReciept(reciept);
 	}
 

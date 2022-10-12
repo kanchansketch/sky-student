@@ -24,8 +24,17 @@ function save() {
 	};
 
 	$.ajax(settings).done(function(response) {
-		userTable();
-	});
+		console.log(response);
+		if (response.status == 'failure') {
+			alert(response.message);
+		} else {
+			userTable();
+		}
+
+	})
+		.fail(function(jqXHR, textStatus) {
+			alert("Request failed: " + textStatus + "--" + jqXHR);
+		});
 
 }
 
@@ -39,7 +48,7 @@ function userTable() {
 
 	$.ajax(settings).done(function(response) {
 		response.forEach((data) => {
-			MyList.push([data.name, data.username, data.password,`<a style="color:red;cursor:pointer;" onclick="deleteUser(${data.id})">delete</a>`]);
+			MyList.push([data.name, data.username, data.password, `<a style="color:red;cursor:pointer;" onclick="deleteUser(${data.id})">delete</a>`]);
 		})
 
 		if (table) {
@@ -56,21 +65,33 @@ function userTable() {
 		});
 
 
-	});
+	})
+		.fail(function(jqXHR, textStatus) {
+			alert("Request failed: " + textStatus + "--" + jqXHR);
+		});
 
 
 }
-function deleteUser(id){
-	if(confirm("Do you want to delete?")){
+function deleteUser(id) {
+	if (confirm("Do you want to delete?")) {
 		var settings = {
-		"url": "/admin/desableUser/"+id,
-		"method": "POST",
-		"timeout": 0,
-	};
+			"url": "/admin/desableUser/" + id,
+			"method": "POST",
+			"timeout": 0,
+		};
 
-	$.ajax(settings).done(function(response) {
-		userTable();
-	});
+		$.ajax(settings).done(function(response) {
+			console.log(response);
+			if (response.status == 'success') {
+				userTable();
+			} else {
+				alert(response.message);
+			}
+
+		})
+			.fail(function(jqXHR, textStatus) {
+				alert("Request failed: " + textStatus + "--" + jqXHR);
+			});
 	}
 }
 

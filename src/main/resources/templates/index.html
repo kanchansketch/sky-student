@@ -2,11 +2,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <title>Request Form</title>
  <link rel = "icon" href = 
 "/css/logo.png" 
         type = "image/x-icon">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style1.css">
 </head>
 <body >
 <div class="modal"><!-- Place at bottom of page --></div>
@@ -25,7 +26,7 @@
 				
 				 <label for="mail">Email:</label> <input
 				type="email" id="mail" name="user_email" required="required"> <label
-				for="password">Phone:</label> <input type="number" id="number"
+				for="password">Phone:</label> <input type="text" id="number"
 				name="number" pattern="((\+*)((0[ -]*)*|((91 )*))((\d{12})+|(\d{10})+))|\d{5}([- ]*)\d{6}" required="required"> 
 				
 				
@@ -38,18 +39,26 @@
               <option value="resident_certificate">Residential certificate</option>
             -->
 			</select>
-			<h4 id="price_id" style=" text-align: justify;font-family: 'Times New Roman', Times, serif;"></h4>
+			<h4 id="price_id" style='text-align: justify;font-family: "Times New Roman", Times, serif;'></h4>
 		</fieldset>
 		 <fieldset id="required_document_field">
 			<div class="d-flex justify-content-center">
 				
 			</div>
-		</fieldset> 
-
+			
+			
+     </fieldset>
+		<fieldset>
+		<label style="font-size: 12px;">
+		 <input type="checkbox" name="CheckboxGroup1" value="checkbox" id="privacyAndPolicy">
+      Are you agree our <a  href="https://merchant.razorpay.com/policy/KSn04mjq9wyFHO/terms">Term & Condition</a></div> ,<a   href="https://merchant.razorpay.com/policy/KSn04mjq9wyFHO/privacy" target="_blank">Privacy and policy</a> </label>
+		
+		</fieldset>
+		 
 		<button type="submit" id="finalSubmit" style="cursor: pointer;">final Submit</button>
-		<div style="text-align: center;"><a style="color:white;text-decoration: none;" href="https://merchant.razorpay.com/policy/KITrZF6MdsAlgQ/contact_us">Contact-Us</a></div>
-		<div style="text-align: center;"><a style="color:white;text-decoration: none;"  href="https://merchant.razorpay.com/policy/KITrZF6MdsAlgQ/privacy" target="_blank">Privacy and policy</a> || <a style="color:white;text-decoration: none;" href="https://merchant.razorpay.com/policy/KITrZF6MdsAlgQ/terms">Term & Condition</a></div>
-		<div style="text-align: center;"><a style="color:white;text-decoration: none;"  href="https://merchant.razorpay.com/policy/KITrZF6MdsAlgQ/refund" target="_blank">Cancellation & Refund Policy</a> || <a style="color:white;text-decoration: none;" href="https://merchant.razorpay.com/policy/KITrZF6MdsAlgQ/shipping">Shipping & Delivery Policy</a></div>
+		<div style="text-align: center;"><a style="color:white;text-decoration: none;" href="https://merchant.razorpay.com/policy/KSn04mjq9wyFHO/contact_us">Contact-Us</a></div>
+		<div style="text-align: center;"><a style="color:white;text-decoration: none;"  href="https://merchant.razorpay.com/policy/KSn04mjq9wyFHO/privacy" target="_blank">Privacy and policy</a> || <a style="color:white;text-decoration: none;" href="https://merchant.razorpay.com/policy/KSn04mjq9wyFHO/terms">Term & Condition</a></div>
+		<div style="text-align: center;"><a style="color:white;text-decoration: none;"  href="https://merchant.razorpay.com/policy/KSn04mjq9wyFHO/refund" target="_blank">Cancellation & Refund Policy</a> || <a style="color:white;text-decoration: none;" href="https://merchant.razorpay.com/policy/KSn04mjq9wyFHO/shipping">Shipping & Delivery Policy</a></div>
 	</form>
 	
 	<div class="success-msg" style="width:50%;display: none;position: fixed;">
@@ -67,6 +76,7 @@
 <!-- <button id="rzp-button1">Pay</button>  -->
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 	<script src="/js/jquery-3.6.0.min.js"></script>
-	<script src="/js/requestApplication.js"></script>
+<script src="/js/requestApplication.js"></script>
+<!-- 	<script src="/js/requestApplicationMini.js"></script -->>
 </body>
 </html>

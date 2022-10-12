@@ -1,11 +1,11 @@
 $(document).ready(function() {
-tasktable();
+	tasktable();
 	$('#field_count').change(function() {
 		var temp = ``;
 		var count = $(this).val();
 
 
-		for (var i = 1;  i <= count; i++) {
+		for (var i = 1; i <= count; i++) {
 			if (!$('#form_row_' + i).length) {
 				temp += `
 			<div class="form-row" id="form_row_${i}">
@@ -21,7 +21,7 @@ tasktable();
 			`;
 			}
 		}
-		for (var i =  parseFloat(count) + 1; i < 10; i++) {
+		for (var i = parseFloat(count) + 1; i < 10; i++) {
 			$('#form_row_' + i).remove();
 		}
 
@@ -32,20 +32,20 @@ tasktable();
 });
 
 function save() {
-var service_name=$('#service').val();
-var service_price=$('#service_price').val();
-if(service_name.trim()=='' && service_price.trim()==''){
-	alert("Service name and price should not empty!");
-	return;
-}
-if(isNaN(service_price) || service_price<0){
-	alert("Service price not valid!");
-	return;
-}
-if(!$('#required_field').find('input').length){
-	alert("Select field.")
-	return ;
-}
+	var service_name = $('#service').val();
+	var service_price = $('#service_price').val();
+	if (service_name.trim() == '' || service_price.trim() == '') {
+		alert("Service name and price should not empty!");
+		return;
+	}
+	if (isNaN(service_price) || service_price < 0) {
+		alert("Service price not valid!");
+		return;
+	}
+	if (!$('#required_field').find('input').length) {
+		alert("Select field.")
+		return;
+	}
 	var fields = [];
 
 	$('#required_field').find('input').each(function() {
@@ -85,7 +85,10 @@ if(!$('#required_field').find('input').length){
 		console.log(response);
 		$('body input').val('');
 		tasktable();
-	});
+	})
+		.fail(function(jqXHR, textStatus) {
+			alert("Request failed: " + textStatus + "--" + jqXHR);
+		});
 }
 ////////////////////////////////////////////////////////////////////////
 var table;
@@ -100,7 +103,7 @@ function tasktable() {
 	$.ajax(settings).done(function(response) {
 		//console.log(response);
 		response.forEach((data) => {
-			MyList.push([data.service_name, data.service_description,data.price,`<a style="color:red;cursor:pointer;" onclick="deleteS(${data.id})">Delete</a>`]);
+			MyList.push([data.service_name, data.service_description, data.price, `<a style="color:red;cursor:pointer;" onclick="deleteS(${data.id})">Delete</a>`]);
 		})
 
 		if (table) {
@@ -116,21 +119,23 @@ function tasktable() {
 			],
 		});
 
+	}).fail(function(jqXHR, textStatus) {
+		alert("Request failed: " + textStatus + "--" + jqXHR);
 	});
-
-
 
 
 }
 
-function deleteS(id){
+function deleteS(id) {
 	var settings = {
-		"url": "/service/delete/"+id,
+		"url": "/service/delete/" + id,
 		"method": "POST",
 		"timeout": 0,
 	};
 
 	$.ajax(settings).done(function(response) {
 		tasktable();
+	}).fail(function(jqXHR, textStatus) {
+		alert("Request failed: " + textStatus + "--" + jqXHR);
 	});
 }

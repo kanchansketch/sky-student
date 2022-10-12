@@ -18,6 +18,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,9 +34,11 @@ import com.skystudent.dto.SaveRequestOnce;
 import com.skystudent.dto.ServicesAndFields;
 import com.skystudent.dto.TaskFileObject;
 import com.skystudent.dto.User;
+import com.skystudent.entity.Payment;
 import com.skystudent.entity.Service_required_field;
 import com.skystudent.entity.Services;
 import com.skystudent.entity.TaskRequested;
+import com.skystudent.repository.PaymentRepo;
 import com.skystudent.repository.RecieptRepo;
 import com.skystudent.repository.Services_required_fieldRepo;
 import com.skystudent.repository.Task_requested_repo;
@@ -58,7 +61,7 @@ public class ServiceController {
 	private Services_required_fieldRepo required_field;
 
 	@RequestMapping("/save")
-	@CacheEvict("service")
+	@CachePut("service")
 	public Services saveService(@RequestBody Services services) {
 		logger.info("saving service  {}",services);
 		return this.services.save(services);
@@ -90,7 +93,7 @@ public class ServiceController {
 	}
 
 	@RequestMapping("/delete/{id}")
-	@CacheEvict("service")
+	@CacheEvict(value="service", allEntries=true)
 	public void deleteField(@PathVariable Long id) {
 		logger.info("Service deleted {} ",id);
 		this.services.deleteById(id);
@@ -127,4 +130,15 @@ public class ServiceController {
 	 * @GetMapping("/servicesFields") public List servicesFields() { return
 	 * this.services.getAllServicesAndfields(); }
 	 */
+	
+
+	@Autowired
+	private PaymentRepo paymentRepo;
+	
+	@PostMapping("/getPrice")
+	@ResponseBody
+	public Payment getPayment() {
+		return this.paymentRepo.findById(1L).get();
+	}
+
 }

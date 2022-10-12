@@ -22,7 +22,8 @@ $(document).ready(function() {
 		$('#service_name').change(function() {
 			for (var i = 0; i < response.length; i++) {
 				if(response[i].id==$(this).val()){
-					$('#price_id').text(`This service price is ${response[i].price},but take initial payment first as 50 rupees. We will contact you for remain payment when final form submission start.`);
+					$('#price_id').text(`इस सेवा की कीमत ${response[i].price} है, लेकिन पहले 50 रुपये के रूप में प्रारंभिक भुगतान लेंगे। अंतिम फ़ॉर्म सबमिशन शुरू होने पर हम भुगतान के लिए आपसे संपर्क करेंगे।`);
+					
 				}
 			}
 		});
@@ -129,6 +130,13 @@ function saveFiles() {
 			$('.warning-msg').fadeOut(8000);
 		}
 		return;
+	}else if(!$('#privacyAndPolicy').is(":checked")){
+		if (!$('.warning-msg').is(':visible')) {
+			$('.warning-msg').text("Please check privacy and policy!");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		}
+		return;
 	}
 
 	//$('body').toggleClass('loading')
@@ -188,7 +196,7 @@ $('#finalSubmit').attr("disabled",true);
 				console.log(response.error.metadata.payment_id);
 				
 			});
-			//	}
+			
 
 		} else {
 			console.log("retry");

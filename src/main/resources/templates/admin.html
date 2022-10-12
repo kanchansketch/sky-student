@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="ISO-8859-1">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
@@ -55,11 +55,11 @@
 				<li class="nav-item"><a class="nav-link disabled"
 					href="/admin/addService">Add Service</a></li>
 			</ul>
-			<!-- <form class="form-inline my-2 my-lg-0">
-				<input class="form-control mr-sm-2" type="search"
-					placeholder="Search" aria-label="Search">
-				<button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
-			</form> -->
+			<div class="form-inline my-2 my-lg-0">
+				<input class="form-control mr-sm-2" type="number" id="intial_price" th:value="${price}"
+					placeholder="Price" >
+				<button class="btn btn-outline-success my-2 my-sm-0" onclick="setPrice()">update</button>
+			</div>
 			<form class="form-inline my-2 my-lg-0">
 				<a class="btn btn-outline-success my-2 my-sm-0" href="/logout">Logout</a>
 			</form>

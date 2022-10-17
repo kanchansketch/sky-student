@@ -36,7 +36,8 @@ public class SkyStudentApplication implements CommandLineRunner{
 	@Override
 	public void run(String... args) throws Exception {
 		// TODO Auto-generated method stub
-		this.paymentRepo.save(new Payment().setPayment(Constant.amount/100));
+		Constant.amount=this.paymentRepo.findById(1L).get().getPrice()*100;
+		//this.paymentRepo.save(new Payment().setPayment(Constant.amount/100));
 	}
 
 }

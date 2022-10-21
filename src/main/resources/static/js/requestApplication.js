@@ -29,7 +29,7 @@ $(document).ready(function() {
 			for (var i = 0; i < response.length; i++) {
 				if(response[i].id==$(this).val()){
 					//$('#price_id').text(`इस सेवा की कीमत ${response[i].price} है, लेकिन पहले 50 रुपये के रूप में प्रारंभिक भुगतान लेंगे। अंतिम फ़ॉर्म सबमिशन शुरू होने पर हम भुगतान के लिए आपसे संपर्क करेंगे।`);
-					$('#price_id').text(`फॉर्म भरने के लिए 50 रुपए चार्ज किए जा रहे हैं। और बाकी असली फॉर्म शुल्क ${response[i].price} रुपए फॉर्म भरे जाने के समय संपर्क करके लिया जाएगा।`);
+					$('#price_id').text(`फॉर्म भरने के लिए 50 रुपए चार्ज किए जा रहे हैं। और बाकी असली फॉर्म शुल्क ${response[i].price} रुपए फॉर्म भरे जाने के अंतिम चरण में संपर्क करके लिया जाएगा।`);
 					//`फॉर्म भरने के लिए 50 रुपए चार्ज किए जा रहे हैं। और बाकी असली फॉर्म शुल्क ${response[i].price} रुपए फॉर्म भरे जाने के समय संपर्क करके लिया जाएगा।`
 					
 				}
@@ -51,7 +51,7 @@ $(document).ready(function() {
 			//console.log(response);
 			noOfDocuments=0;
 			var template = `
-							<legend><span class="number">2</span>Fill required filed for service</legend>
+							<legend><span class="number">2</span>Fill required fields for service</legend>
 							`;
 			for (var i = 0; i < response.length; i++) {
 				template += `

@@ -1,4 +1,15 @@
 $(document).ready(function() {
+	$('#service_end').attr("min",new Date().toISOString().split("T")[0]);
+	$('#service_end').val(new Date().toISOString().split("T")[0]);
+	$('#service_start').attr("min",new Date().toISOString().split("T")[0]);
+	$('#service_start').val(new Date().toISOString().split("T")[0]);
+	$('#service_start').change(function(){
+		if((new Date($(this).val()))>(new Date($('#service_end').val()))){
+			$('#service_end').attr("min",new Date($(this).val()).toISOString().split("T")[0]);
+			$('#service_end').val($(this).val());
+		}
+		
+	});
 	tasktable();
 	$('#field_count').change(function() {
 		var temp = ``;

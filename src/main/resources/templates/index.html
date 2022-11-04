@@ -31,7 +31,7 @@
 				
 				
 				<label for="job">Select service:</label> <select
-				id="service_name" name="service_name">
+				id="service_name" name="service_name" class="option-color">
 				<!--       <option value="" style="display: none;">Select Service</option>
               <option value="aadhar_phone_update">Update Phone Number</option>
               <option value="aadhar_address_update">Update Address</option>
@@ -73,6 +73,11 @@
   <i class="fa fa-times-circle"></i>
   This is a error message.
 </div>
+<script th:inline="javascript">
+var firstPrice=/*[[${price}]]*/ "";
+var isTest=/*[[${isProd}]]*/ "";
+console.log(isTest)
+</script>
 <!-- <button id="rzp-button1">Pay</button>  -->
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 	<script src="/js/jquery-3.6.0.min.js"></script>

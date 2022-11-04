@@ -16,7 +16,7 @@ public class Scheduler {
 	private ServicesRepo repo;
 
 	// cron="second minutes hours day month year"
-	@Scheduled(cron = "0 18 20 * * *")
+	@Scheduled(cron = "0 18 22 * * *")
 	public void cronJobSch() {
 		try {
 			Date now = new Date();

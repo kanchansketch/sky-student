@@ -17,6 +17,7 @@ public class Service_required_field {
 	
 	private String fieldName;
 	private String filedType;
+	private Boolean isOptional;
 	
 	private Long service_id;
 
@@ -52,10 +53,20 @@ public class Service_required_field {
 		this.service_id = service_id;
 	}
 
+	
+
+	public Boolean getIsOptional() {
+		return isOptional;
+	}
+
+	public void setIsOptional(Boolean isOptional) {
+		this.isOptional = isOptional;
+	}
+
 	@Override
 	public String toString() {
 		return "Service_required_field [id=" + id + ", fieldName=" + fieldName + ", filedType=" + filedType
-				+ ", service_id=" + service_id + "]";
+				+ ", isOptional=" + isOptional + ", service_id=" + service_id + "]";
 	}
 	
 	

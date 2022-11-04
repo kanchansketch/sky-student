@@ -1,6 +1,8 @@
 /**
  * 
  */
+ 
+ var isTesing=true;
  var noOfDocuments=0;
 var test = [];
 
@@ -55,8 +57,8 @@ $(document).ready(function() {
 							`;
 			for (var i = 0; i < response.length; i++) {
 				template += `
-					          <label>${response[i].fieldName}:</label>
-					          <input type="${response[i].filedType}" id="number${i}" name="number${i}" onchange="input(this,${i})" data-label="${response[i].fieldName}" accept="${acceptDoc}" >
+					          <label>${response[i].fieldName}: ${response[i].isOptional==true?"(optional)":""}</label>
+					          <input type="${response[i].filedType}" id="number${i}" name="number${i}" onchange="input(this,${i})" data-label="${response[i].fieldName}" accept="${acceptDoc}" isOptional="${response[i].isOptional}">
 					          <label></label>
 							`;
 							noOfDocuments++;
@@ -81,6 +83,15 @@ function saveFiles() {
 	var serviceId = $('#service_name').val();
 	var pattern = new RegExp("^[7-9][0-9]{9}$");
   	var mailformat = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+  	
+  	var allModetoryDocumentFilled=true;
+  	$('#required_document_field').find('input').each(function(){
+	console.log(($(this).attr("isoptional")!=="true")+"........"+($(this).val()==''));
+		if($(this).attr("isoptional")!=="true" && $(this).val()==''){
+			allModetoryDocumentFilled=false;	
+		}
+});
+  	
 	if (!name) {
 		
 		if (!$('.warning-msg').is(':visible')) {
@@ -124,7 +135,7 @@ function saveFiles() {
 			$('.warning-msg').fadeOut(8000);
 		}
 		return;
-	} else if (!test.length) {
+	} /*else if (!test.length) {
 		if (!$('.warning-msg').is(':visible')) {
 			$('.warning-msg').text("Please upload all document.");
 			$('.warning-msg').fadeIn("fast");
@@ -138,7 +149,16 @@ function saveFiles() {
 			$('.warning-msg').fadeOut(8000);
 		}
 		return;
-	}else if(!$('#privacyAndPolicy').is(":checked")){
+	}*/
+	else if(!allModetoryDocumentFilled){
+		if (!$('.warning-msg').is(':visible')) {
+			$('.warning-msg').text("Please upload all document.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		}
+		return;
+	}
+	else if(!$('#privacyAndPolicy').is(":checked")){
 		if (!$('.warning-msg').is(':visible')) {
 			$('.warning-msg').text("Please check privacy and policy!");
 			$('.warning-msg').fadeIn("fast");
@@ -149,8 +169,11 @@ function saveFiles() {
 
 	//$('body').toggleClass('loading')
 $('#finalSubmit').attr("disabled",true);
-//testing(email, phone, serviceId, name);
-
+if(isTesing)
+{
+	testing(email, phone, serviceId, name);
+}else{
+	
 	var settingspay = {
 		"url": "/request_process/generateOrderId",
 		"method": "GET",
@@ -202,6 +225,9 @@ $('#finalSubmit').attr("disabled",true);
 			console.log("retry");
 		}
 	});
+
+}
+
 
 	
 }

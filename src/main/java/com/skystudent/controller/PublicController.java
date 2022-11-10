@@ -34,6 +34,21 @@ public class PublicController {
 		return "index";
 	}
 	
+	@RequestMapping("/contacts-us")
+	public String contactus() {
+		return "contacts_us";
+	}
+	
+	@RequestMapping("cancellation_and_refund")
+	public String cancellation_and_refund(HttpServletRequest request,ModelMap map) {
+		return "cancellation_and_refund";
+	}
+	
+	@RequestMapping("shipping_and_delivery")
+	public String shipping_and_delivery(HttpServletRequest request,ModelMap map) {
+		return "shipping_and_delivery";
+	}
+	
 	@GetMapping("/login")
 	@ResponseBody
 	public ModelAndView login(HttpServletRequest req, ModelAndView andView, Principal principal) {

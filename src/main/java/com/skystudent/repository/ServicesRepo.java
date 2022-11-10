@@ -21,7 +21,7 @@ public interface ServicesRepo extends JpaRepository<Services,Long>{
 	
 	@Transactional
 	@Modifying
-	@Query(value = "delete FROM services where start_date like :now or start_date<:now1",nativeQuery = true)
+	@Query(value = "delete FROM services where end_date like :now or end_date<:now1",nativeQuery = true)
 	void deleteByEndDate(String now,String now1);
 
 

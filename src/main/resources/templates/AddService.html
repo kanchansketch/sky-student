@@ -65,19 +65,28 @@
 		<form>
 			<div class="form-row">
 				<div class="form-group col-md-6">
-					<label for="username">Service name</label> 
+					<label for="service">Service name</label> 
 					<input type="text" class="form-control" id="service">
 				</div>
 				<div class="form-group col-md-6">
-					<label for="password">Service Description</label> 
+					<label for="service_desc">Service Description</label> 
 					<input type="text" class="form-control" id="service_desc">
 				</div>
 				<div class="form-group col-md-6">
-					<label for="password">Service price (RS)</label> 
+					<label for="service_price">Service price (RS)</label> 
 					<input type="number" class="form-control" id="service_price">
 				</div>
 				<div class="form-group col-md-6">
-					<label for="password">Start Date</label> 
+					<label for="service_price">Select Category</label> 
+					<select name="catagory" id="service_category" class="form-control">
+					<option value="jobs">Jobs</option>
+					<option value="admission">Admission</option>
+					<option value="scholarship">Scholarship</option>
+					<option value="basic_service">Basic Service</option>
+					</select>
+				</div>
+				<div class="form-group col-md-6">
+					<label for="service_start">Start Date</label> 
 					<input type="date" class="form-control" id="service_start">
 				</div>
 				<div class="form-group col-md-6">

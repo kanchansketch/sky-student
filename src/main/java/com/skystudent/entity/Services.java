@@ -15,7 +15,7 @@ public class Services {
 	private String service_name;
 	private String service_description;
 	private Integer price;
-	
+	private String catagory;
 	private Date startDate;
 	private Date endDate;
 	public Long getId() {
@@ -54,13 +54,17 @@ public class Services {
 	public void setEndDate(Date endDate) {
 		this.endDate = endDate;
 	}
+	public String getCatagory() {
+		return catagory;
+	}
+	public void setCatagory(String catagory) {
+		this.catagory = catagory;
+	}
 	@Override
 	public String toString() {
 		return "Services [id=" + id + ", service_name=" + service_name + ", service_description=" + service_description
-				+ ", price=" + price + ", startDate=" + startDate + ", endDate=" + endDate + "]";
+				+ ", price=" + price + ", catagory=" + catagory + ", startDate=" + startDate + ", endDate=" + endDate
+				+ "]";
 	}
 	
-	
-	
-
 }

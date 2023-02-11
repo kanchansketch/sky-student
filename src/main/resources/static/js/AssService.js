@@ -51,6 +51,7 @@ function save() {
 	var service_price = $('#service_price').val();
 	var service_start = $('#service_start').val();
 	var service_end = $('#service_end').val();
+	var service_catagory=$('#service_category').val();
 	if (service_name.trim() == '' || service_price.trim() == '') {
 		alert("Service name and price should not empty!");
 		return;
@@ -65,6 +66,10 @@ function save() {
 	}
 	if (service_start == null || service_end == null) {
 		alert("Service start and end date should not empty!");
+		return;
+	}
+	if(service_catagory==null){
+		alert("Please select catagory.");
 		return;
 	}
 	var fields = [];
@@ -99,7 +104,8 @@ function save() {
 			service_description: $('#service_desc').val(),
 			price: service_price,
 			startDate: service_start,
-			endDate: service_end
+			endDate: service_end,
+			catagory:service_catagory
 		},
 		fields: fields
 	}

@@ -27,6 +27,9 @@ public class Users {
 	private String password;
 	private String enabled="1";
 	private String role="ROLE_USER";
+	
+	
+	
 	public Long getId() {
 		return Id;
 	}
@@ -68,6 +71,15 @@ public class Users {
 		return "Users [Id=" + Id + ", name=" + name + ", username=" + username + ", password=" + password + ", enabled="
 				+ enabled + ", role=" + role + "]";
 	}
+	public Users(Long id, String name, String username, String password, String role) {
+		super();
+		Id = id;
+		this.name = name;
+		this.username = username;
+		this.password = password;
+		this.role = role;
+	}
+	
 	
 	
 }

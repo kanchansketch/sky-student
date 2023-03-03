@@ -9,9 +9,7 @@ import javax.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.server.ServletServerHttpRequest;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -42,9 +40,8 @@ public class UserController {
 	@RequestMapping
 	public String userPage(Principal principal,ModelMap  m,HttpServletRequest req) {
 		logger.info("User {} login at ip {}",principal.getName(),req.getRemoteAddr());
-		Users u=this.userRepository.findByUsername(principal.getName());
+		Users u=this.userRepository.findByEmail(principal.getName());
 		m.addAttribute("username", u.getName());
-		//System.out.println(u.getName());
 		return "user";
 	}
 	
@@ -65,16 +62,15 @@ public class UserController {
 	
 	@RequestMapping("/getFilePathByTaskId/{taskId}")
 	@ResponseBody
-	public List getFilePath(@PathVariable("taskId") Long taskId) {
+	public List<?> getFilePath(@PathVariable("taskId") Long taskId) {
 		
 		return this.task_requested_repo.findByTask_request_id(taskId);
 	}
 	
 	@RequestMapping("/getTaskListByUserId")
 	@ResponseBody
-	public List getTaskListByUserId(@RequestBody DateRange dateRange,Principal principal) {
-		//System.out.println(principal.getName());
-		Users u=this.userRepository.findByUsername(principal.getName());
+	public List<?> getTaskListByUserId(@RequestBody DateRange dateRange,Principal principal) {
+		Users u=this.userRepository.findByEmail(principal.getName());
 		return this.repo.getAllTaskForThisUser1(u.getId(),dateRange.getStart(),dateRange.getEnd());
 	}
 }

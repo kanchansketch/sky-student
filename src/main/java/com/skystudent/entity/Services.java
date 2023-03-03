@@ -1,5 +1,7 @@
 package com.skystudent.entity;
 
+import java.util.Date;
+
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -13,6 +15,9 @@ public class Services {
 	private String service_name;
 	private String service_description;
 	private Integer price;
+	private String catagory;
+	private Date startDate;
+	private Date endDate;
 	public Long getId() {
 		return id;
 	}
@@ -37,12 +42,29 @@ public class Services {
 	public void setPrice(Integer price) {
 		this.price = price;
 	}
+	public Date getStartDate() {
+		return startDate;
+	}
+	public void setStartDate(Date startDate) {
+		this.startDate = startDate;
+	}
+	public Date getEndDate() {
+		return endDate;
+	}
+	public void setEndDate(Date endDate) {
+		this.endDate = endDate;
+	}
+	public String getCatagory() {
+		return catagory;
+	}
+	public void setCatagory(String catagory) {
+		this.catagory = catagory;
+	}
 	@Override
 	public String toString() {
 		return "Services [id=" + id + ", service_name=" + service_name + ", service_description=" + service_description
-				+ ", price=" + price + "]";
+				+ ", price=" + price + ", catagory=" + catagory + ", startDate=" + startDate + ", endDate=" + endDate
+				+ "]";
 	}
 	
-	
-
 }

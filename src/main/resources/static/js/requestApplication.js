@@ -1,8 +1,16 @@
 /**
  * 
  */
+
+ var isTesing=isTest=="dev"?true:false;
  var noOfDocuments=0;
 var test = [];
+
+var acceptDoc=`image/*,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`;
+var acceptDocArray=[
+	'image','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+	'application/pdf','application/vnd.ms-powerpoint','application/vnd.openxmlformats-officedocument.presentationml.presentation',
+	'application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
 $(document).ready(function() {
 	//console.log("hello world! into resitrationApplication.js");
 	var settings = {
@@ -22,7 +30,9 @@ $(document).ready(function() {
 		$('#service_name').change(function() {
 			for (var i = 0; i < response.length; i++) {
 				if(response[i].id==$(this).val()){
-					$('#price_id').text(`इस सेवा की कीमत ${response[i].price} है, लेकिन पहले 50 रुपये के रूप में प्रारंभिक भुगतान लेंगे। अंतिम फ़ॉर्म सबमिशन शुरू होने पर हम भुगतान के लिए आपसे संपर्क करेंगे।`);
+					//$('#price_id').text(`इस सेवा की कीमत ${response[i].price} है, लेकिन पहले 50 रुपये के रूप में प्रारंभिक भुगतान लेंगे। अंतिम फ़ॉर्म सबमिशन शुरू होने पर हम भुगतान के लिए आपसे संपर्क करेंगे।`);
+					$('#price_id').text(`फॉर्म भरने के लिए ${firstPrice/100} रुपए चार्ज किए जा रहे हैं। और बाकी असली फॉर्म शुल्क ${response[i].price} रुपए फॉर्म भरे जाने के अंतिम चरण में संपर्क करके लिया जाएगा।`);
+					//`फॉर्म भरने के लिए 50 रुपए चार्ज किए जा रहे हैं। और बाकी असली फॉर्म शुल्क ${response[i].price} रुपए फॉर्म भरे जाने के समय संपर्क करके लिया जाएगा।`
 					
 				}
 			}
@@ -43,12 +53,12 @@ $(document).ready(function() {
 			//console.log(response);
 			noOfDocuments=0;
 			var template = `
-							<legend><span class="number">2</span>Fill required filed for service</legend>
+							<legend><span class="number">2</span>Fill required fields for service</legend>
 							`;
 			for (var i = 0; i < response.length; i++) {
 				template += `
-					          <label>${response[i].fieldName}:</label>
-					          <input type="${response[i].filedType}" id="number${i}" name="number${i}" onchange="input(this,${i})" data-label="${response[i].fieldName}">
+					          <label>${response[i].fieldName}: ${response[i].isOptional==true?"(optional)":""}</label>
+					          <input type="${response[i].filedType}" id="number${i}" name="number${i}" onchange="input(this,${i})" data-label="${response[i].fieldName}" accept="${acceptDoc}" isOptional="${response[i].isOptional}">
 					          <label></label>
 							`;
 							noOfDocuments++;
@@ -73,6 +83,15 @@ function saveFiles() {
 	var serviceId = $('#service_name').val();
 	var pattern = new RegExp("^[7-9][0-9]{9}$");
   	var mailformat = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+  	
+  	var allModetoryDocumentFilled=true;
+  	$('#required_document_field').find('input').each(function(){
+	console.log(($(this).attr("isoptional")!=="true")+"........"+($(this).val()==''));
+		if($(this).attr("isoptional")!=="true" && $(this).val()==''){
+			allModetoryDocumentFilled=false;	
+		}
+});
+  	
 	if (!name) {
 		
 		if (!$('.warning-msg').is(':visible')) {
@@ -116,7 +135,7 @@ function saveFiles() {
 			$('.warning-msg').fadeOut(8000);
 		}
 		return;
-	} else if (!test.length) {
+	} /*else if (!test.length) {
 		if (!$('.warning-msg').is(':visible')) {
 			$('.warning-msg').text("Please upload all document.");
 			$('.warning-msg').fadeIn("fast");
@@ -130,7 +149,16 @@ function saveFiles() {
 			$('.warning-msg').fadeOut(8000);
 		}
 		return;
-	}else if(!$('#privacyAndPolicy').is(":checked")){
+	}*/
+	else if(!allModetoryDocumentFilled){
+		if (!$('.warning-msg').is(':visible')) {
+			$('.warning-msg').text("Please upload all document.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		}
+		return;
+	}
+	else if(!$('#privacyAndPolicy').is(":checked")){
 		if (!$('.warning-msg').is(':visible')) {
 			$('.warning-msg').text("Please check privacy and policy!");
 			$('.warning-msg').fadeIn("fast");
@@ -141,8 +169,11 @@ function saveFiles() {
 
 	//$('body').toggleClass('loading')
 $('#finalSubmit').attr("disabled",true);
-//testing(email, phone, serviceId, name);
-
+if(isTesing)
+{
+	testing(email, phone, serviceId, name);
+}else{
+	
 	var settingspay = {
 		"url": "/request_process/generateOrderId",
 		"method": "GET",
@@ -172,9 +203,6 @@ $('#finalSubmit').attr("disabled",true);
 					"color": "#3399cc"
 				},
 				"handler": function(response) {
-					console.log(response.razorpay_payment_id);
-					console.log(response.razorpay_order_id);
-					console.log(response.razorpay_signature)
 					$('body').toggleClass('loading')
 					testing(email, phone, serviceId, name);
 					
@@ -187,14 +215,9 @@ $('#finalSubmit').attr("disabled",true);
 				$('#finalSubmit').attr("disabled",false);
 			rzp1.open();
 			rzp1.on('payment.failed', function(response) {
-				console.log(response.error.code);
-				console.log(response.error.description);
-				console.log(response.error.source);
-				console.log(response.error.step);
-				console.log(response.error.reason);
-				console.log(response.error.metadata.order_id);
-				console.log(response.error.metadata.payment_id);
-				
+					$('.error-msg').text("File failed reason:="+response.error.reason);
+					$('.error-msg').fadeIn("fast");
+					$('.error-msg').fadeOut(8000);
 			});
 			
 
@@ -202,6 +225,9 @@ $('#finalSubmit').attr("disabled",true);
 			console.log("retry");
 		}
 	});
+
+}
+
 
 	
 }
@@ -213,46 +239,6 @@ function testing(email, phone, serviceId, name) {
 		service_id: serviceId,
 		name: name
 	}
-/*	var settings = {
-		"url": "/service/saveRequest",
-		"method": "POST",
-		"timeout": 0,
-		"headers": {
-			"Content-Type": "application/json"
-		},
-		"data": JSON.stringify(requestTask),
-	};
-
-	$.ajax(settings).done(function(response) {
-		//console.log(response);
-
-		//console.log(JSON.stringify(test));
-
-
-		var settings = {
-			"url": "/service/saveRequestFiles/" + response.id,
-			"method": "POST",
-			"timeout": 0,
-			"headers": {
-				"Content-Type": "application/json"
-			},
-			"data": JSON.stringify(test),
-		};
-
-		$.ajax(settings).done(function(response) {
-			//console.log(response);
-			$('input').val('');
-			$('#required_document_field').children().remove();
-			test = [];
-			$('body').toggleClass('loading')
-			$('#finalSubmit').attr("disabled",false);
-					$('.success-msg').text("Sucessfully submited application.");
-					$('.success-msg').fadeIn("fast");
-					$('.success-msg').fadeOut(8000);
-		});
-	});
-	*/
-	
 	var once={
 		request:requestTask,
 		files:test
@@ -287,9 +273,18 @@ function testing(email, phone, serviceId, name) {
 function input(input, i) {
 	var files = input.files[0];
 	
-	if(files.size>3145728){
+	if(!files.type.includes('image')){
+		if(!acceptDocArray.includes(files.type)){
 		$(input).val(null);
-		$('.warning-msg').text("File size greater than 3 MB.");
+		$('.warning-msg').text("File type not accepted.");
+			$('.warning-msg').fadeIn("fast");
+			$('.warning-msg').fadeOut(8000);
+		return;
+	}
+	}
+	else if(files.size>6280970){
+		$(input).val(null);
+		$('.warning-msg').text("File size greater than 5 MB."+files.type);
 			$('.warning-msg').fadeIn("fast");
 			$('.warning-msg').fadeOut(8000);
 		return;

@@ -11,7 +11,7 @@
 	</parent>
 	<groupId>com.sky-student</groupId>
 	<artifactId>sky-student</artifactId>
-	<version>1.4</version>
+	<version>1.8</version>
 	<name>Sky-Student</name>
 	<description>com.sky-student</description>
 	<properties>
@@ -85,6 +85,10 @@
 			<version>2.7.0</version>
 		</dependency>
 
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
 	</dependencies>
 
 	<build>

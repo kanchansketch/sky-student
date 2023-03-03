@@ -12,5 +12,5 @@ public class Constant {
 	public final static String api="rzp_live_J9bnZBGPHoUG4C";
 	final static public String secret="E6YhSetsIjXAhbkmKYKun8aX";
 	
-	static public Integer amount=100;
+	static public Integer amount=5000;
 }

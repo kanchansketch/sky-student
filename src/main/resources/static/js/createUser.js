@@ -10,7 +10,7 @@ function save() {
 	var password = $('#password').val();
 	var user = {
 		name: name,
-		username: username,
+		email: username,
 		password: password
 	}
 	var settings = {
@@ -48,7 +48,7 @@ function userTable() {
 
 	$.ajax(settings).done(function(response) {
 		response.forEach((data) => {
-			MyList.push([data.name, data.username, data.password, `<a style="color:red;cursor:pointer;" onclick="deleteUser(${data.id})">delete</a>`]);
+			MyList.push([data.name, data.email, data.password, `<a style="color:red;cursor:pointer;" onclick="deleteUser(${data.id})">delete</a>`]);
 		})
 
 		if (table) {

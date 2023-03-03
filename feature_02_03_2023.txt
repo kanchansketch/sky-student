@@ -1,0 +1,7 @@
+Feature for sky student at 02-03-2023
+
+1. User functionality that others user can login and forget password and update details
+2. And save their information 
+3. Get notification
+4. history of their applications.
+ 

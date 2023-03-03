@@ -11,7 +11,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.cache.annotation.CachePut;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,7 +22,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.skystudent.dto.DateRange;
 import com.skystudent.dto.ResponseDTO;
 import com.skystudent.dto.ServiceWithField;
-import com.skystudent.dto.TaskWithService;
 import com.skystudent.entity.Payment;
 import com.skystudent.entity.Reciept;
 import com.skystudent.entity.Service_required_field;
@@ -120,13 +118,14 @@ public class AdminController {
 		logger.info("User saving by {}  from ip {} user {}", principal.getName(), request.getRemoteAddr(), users);
 		ResponseDTO resp = new ResponseDTO();
 		try {
-			Users gotIt = this.userRepository.findByUsername(users.getUsername());
+			Users gotIt = this.userRepository.findByEmail(users.getEmail());
 			if (gotIt!=null) {
 				resp.setStatus("failure");
 				resp.setMessage("Username already exists");
 				resp.setData(null);
 				return resp;
 			}
+			users.setRole("ROLE_USER");
 			Users user = this.userRepository.save(users);
 			resp.setStatus("success");
 			resp.setMessage("User successfully register!");

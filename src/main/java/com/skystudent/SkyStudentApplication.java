@@ -48,9 +48,8 @@ public class SkyStudentApplication implements CommandLineRunner{
 		// TODO Auto-generated method stub
 		Optional<Users> gotIt = this.userRepository.findById(1L);
 		if (!gotIt.isPresent()) {
-			this.userRepository.save(new Users(1L,"Kanchan Sharma","admin","password","ROLE_ADMIN"));
+			this.userRepository.save(new Users(1L,"Kanchan Sharma","admin@gmail.com","password","ROLE_ADMIN"));
 		}
-		
 		Optional<Payment> s=this.paymentRepo.findById(1L);
 		if(s.isPresent()) {
 			Constant.amount=s.get().getPrice()*100;

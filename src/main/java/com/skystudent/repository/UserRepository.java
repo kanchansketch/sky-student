@@ -15,6 +15,6 @@ public interface UserRepository extends JpaRepository<Users,Long> {
 	@Query(value="select * from users where enabled=1 and role=:string",nativeQuery = true)
 	List<Users> findByRole(String string);
 
-	Users findByUsername(String name);
+	Users findByEmail(String name);
 
 }
